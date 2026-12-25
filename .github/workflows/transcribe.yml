@@ -1,0 +1,25 @@
+name: Transcribe
+on: { push: { branches: [transcribe] } }
+permissions: { contents: read }
+jobs:
+  check:
+    strategy: { fail-fast: false, matrix: { include: [{ os: ubuntu-latest, where: chrome, kind: quick }, { os: ubuntu-latest, where: chrome, kind: long }, { os: ubuntu-latest, where: firefox, kind: quick }, { os: windows-latest, where: msedge, kind: quick }, { os: macos-26, where: chrome, kind: quick }, { os: macos-26, where: webkit, kind: quick }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: bash build-ai.sh
+        shell: bash
+      - run: ffmpeg -version || brew install ffmpeg || choco install ffmpeg -y
+        shell: bash
+      - run: python3 audio.py || python audio.py
+        shell: bash
+      - if: matrix.where == 'firefox' || matrix.where == 'webkit'
+        run: npx playwright install --with-deps ${{ matrix.where }}
+      - run: node transcribe.mjs ${{ matrix.where }} ${{ matrix.kind }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.os }}-${{ matrix.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }

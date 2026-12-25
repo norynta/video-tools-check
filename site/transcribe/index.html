@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://vvrlxzbngxfxddywidoq.supabase.co https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="norynta-tracker" content="off">
+<title>Bulk Audio Transcription: 100 Files at Once, No Monthly Fee</title>
+<meta name="description" content="Turn recordings into text, SRT and VTT on your own computer. Free for one file at a time, up to 60 minutes. 100 files at once for $19, paid once.">
+<link rel="canonical" href="https://norynta.com/transcribe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norynta">
+<meta property="og:title" content="Bulk Audio Transcription: 100 Files at Once, No Monthly Fee">
+<meta property="og:description" content="Turn recordings into text, SRT and VTT on your own computer. Free for one file at a time, up to 60 minutes. 100 files at once for $19, paid once.">
+<meta property="og:url" content="https://norynta.com/transcribe/">
+<meta property="og:image" content="https://norynta.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/try/t.css">
+<style>
+#drop{border:2px dashed var(--line);border-radius:14px;background:var(--card);padding:28px 20px;text-align:center}#drop.over{border-color:var(--accent)}#drop p{margin:10px 0 0;color:var(--muted);font-size:15px}
+#file{position:absolute;width:1px;height:1px;opacity:0}#file:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}#drop label.btn{display:inline-flex}
+.set{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:14px 0}.set label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500}.set select,.set input{width:auto;margin:0}
+.job h3{margin:0;overflow-wrap:anywhere}.job .text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;font:inherit;margin:10px 0 0}.job .bar span{color:var(--muted);font-size:15px}.job .bar span.bad{color:var(--err)}
+#shop{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:20px;margin:24px 0;scroll-margin-top:16px}#shop h2{margin:0 0 8px}#shop.quietbox{border-width:1px;border-color:var(--line)}#shop ul{padding-left:1.2em;margin:0 0 14px}#shop button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 20px;background:var(--accent);color:var(--accent-fg);cursor:pointer}#shop button.quiet{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}#shop button:disabled{opacity:.5}#shop small{display:block;margin:10px 0;color:var(--muted)}#shop details{margin-top:8px}#shop input{display:block;font:inherit;width:100%;padding:11px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Norynta Transcribe", "description": "Turn recordings into text, SRT and VTT on your own computer. Free for one file at a time, up to 60 minutes. 100 files at once for $19, paid once.", "url": "https://norynta.com/transcribe/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full version", "price": "19", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "Norynta", "url": "https://norynta.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is it so cheap?", "acceptedAnswer": {"@type": "Answer", "text": "Other services run your files on their servers and pass on that cost. Here your own computer does the work, so we do not need to charge by the minute."}}, {"@type": "Question", "name": "Are my recordings uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser reads them on your device. The speech model is downloaded once from Hugging Face and kept by your browser. We count visits and button use, never your files or their text."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "@@SPEED@@"}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "@@ACC@@"}}, {"@type": "Question", "name": "Which files work?", "acceptedAnswer": {"@type": "Answer", "text": "MP3, M4A, WAV, FLAC, OGG, MP4, MOV and WebM in most browsers. Use a computer with Chrome or Edge for long recordings."}}, {"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "You can choose from 47 languages. English is the one we have measured. Others can be weaker, so try a short file first: it is free."}}, {"@type": "Question", "name": "Does it say who is speaking?", "acceptedAnswer": {"@type": "Answer", "text": "No. It gives the text with times, but no speaker names, and there is no editor. If you need those, a service like Sonix or Rev is the better choice."}}, {"@type": "Question", "name": "Do I have to keep the page open?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The work stops when you close the page or your computer goes to sleep. Save each text when it is ready, because we keep no copy."}}]}</script>
+</head>
+<body><!--email_off-->
+<header><div class="wrap"><a class="logo" href="/">Norynta</a><nav><a href="/try/video/">Video tools</a><a href="/try/">Free tools</a></nav></div></header>
+<main class="wrap tool">
+<div class="hero"><h1>Transcribe all your recordings without paying by the minute</h1><p class="lead">Add audio or video and get text and subtitles. Your own computer does the work, so there is no monthly fee and nothing is uploaded.</p></div>
+<div class="set"><label>Language <select id="lang"></select></label><label><input type="checkbox" id="better"> More accurate, but slower</label></div>
+<div id="drop"><input id="file" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.flac,.ogg,.opus,.mp4,.mov,.webm,.mkv"><label class="btn" for="file">Choose a recording</label><p>or drop it here</p><p id="limit"></p></div>
+<p id="msg" class="msg" role="status"></p>
+<div class="btns"><button type="button" class="btn secondary small" id="stop" hidden>Stop</button><button type="button" class="btn small" id="zip" hidden>Download all (ZIP)</button></div>
+<section id="list"></section>
+<section id="shop" class="quietbox" hidden></section><noscript><p class="msg err">This tool needs JavaScript.</p></noscript>
+<section class="guide"><h2>What 20 one-hour recordings cost</h2>
+<div class="panel tablewrap"><table><thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">20 hours</th></tr></thead><tbody>
+<tr><td><b>Norynta Transcribe</b></td><td>$19 once</td><td><b>$19, and $0 for the next 20</b></td></tr>
+<tr><td>Rev Essentials</td><td>$29.99 a month for 5,000 minutes</td><td>$29.99</td></tr>
+<tr><td>MacWhisper Pro (Mac only)</td><td>€64 once</td><td>€64</td></tr>
+<tr><td>BrassTranscripts</td><td>$4.50 a file for 16 to 49 files</td><td>$90</td></tr>
+<tr><td>Sonix, pay as you go</td><td>$10 an hour</td><td>$200</td></tr>
+</tbody></table></div>
+<p>Prices from each company's own page on 25 December 2026. Some of these name the speakers or include an editor. We do not.</p>
+<p>In the EU? The full version is part of the <a href="/pass/">$49 Tools Pass</a>, which you can buy there.</p>
+<h2>Questions</h2><h3>Why is it so cheap?</h3><p>Other services run your files on their servers and pass on that cost. Here your own computer does the work, so we do not need to charge by the minute.</p><h3>Are my recordings uploaded?</h3><p>No. Your browser reads them on your device. The speech model is downloaded once from Hugging Face and kept by your browser. We count visits and button use, never your files or their text.</p><h3>How long does it take?</h3><p>@@SPEED@@</p><h3>How accurate is it?</h3><p>@@ACC@@</p><h3>Which files work?</h3><p>MP3, M4A, WAV, FLAC, OGG, MP4, MOV and WebM in most browsers. Use a computer with Chrome or Edge for long recordings.</p><h3>Which languages?</h3><p>You can choose from 47 languages. English is the one we have measured. Others can be weaker, so try a short file first: it is free.</p><h3>Does it say who is speaking?</h3><p>No. It gives the text with times, but no speaker names, and there is no editor. If you need those, a service like Sonix or Rev is the better choice.</p><h3>Do I have to keep the page open?</h3><p>Yes. The work stops when you close the page or your computer goes to sleep. Save each text when it is ready, because we keep no copy.</p>
+<h2>Related</h2><p><a href="/try/video/auto-captions/">Put captions on a video</a> · <a href="/try/transcript-check/">Measure how accurate a transcript is</a></p></section>
+</main>
+<footer><div class="wrap">Norynta, Inc. · <a href="/try/">Free tools</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@norynta.com">hello@norynta.com</a></div></footer>
+<script type="module" src="app.js"></script>
+<!--/email_off--></body>
+</html>
