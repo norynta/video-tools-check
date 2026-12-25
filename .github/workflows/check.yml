@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
+      - run: bash build-ai.sh
+        shell: bash
       - if: matrix.where == 'firefox'
         run: npx playwright install firefox
       - run: node run.mjs ${{ matrix.where }} ${{ matrix.part }}
@@ -35,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
+      - run: bash build-ai.sh
+        shell: bash
       - run: sudo safaridriver --enable
       - run: node run.mjs safari ${{ matrix.part }}
       - if: always()
@@ -50,6 +54,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
+      - run: bash build-ai.sh
+        shell: bash
       - run: |
           sudo safaridriver --enable
           id=$(xcrun simctl list devices available -j | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s).devices;const k=Object.keys(d).filter(k=>/iOS/.test(k)&&d[k].some(x=>/^iPhone/.test(x.name))).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).at(-1);console.log(d[k].find(x=>/^iPhone/.test(x.name)).udid)})')
@@ -68,6 +74,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
+      - run: bash build-ai.sh
+        shell: bash
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with: { api-level: 36, target: google_apis_playstore, arch: x86_64, profile: pixel_7, cores: 4, ram-size: 4096M, script: "adb shell am set-debug-app --persistent com.android.chrome && adb shell 'echo \"chrome --disable-fre --no-first-run --no-default-browser-check\" > /data/local/tmp/chrome-command-line' && node run.mjs android ${{ matrix.part }}" }
