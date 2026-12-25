@@ -12,5 +12,5 @@ one() { local a=$1 id cfg name; rm -rf ios assets app.json index.js; cp -R "apps
   "$H" -O -emit-binary -out "$a.hbc" "apps/$a/main.jsbundle" 2>/dev/null
   for cfg in iphonesimulator iphoneos; do SKIP_BUNDLING=1 xcodebuild -workspace "ios/$name.xcworkspace" -scheme "$name" -configuration Release -sdk $cfg -destination "generic/platform=$([ $cfg = iphoneos ] && echo iOS || echo 'iOS Simulator')" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -quiet; cp "$a.hbc" "dd/Build/Products/Release-$cfg/$name.app/main.jsbundle"; done
   mkdir -p "out/$a/Payload"; cp -R "dd/Build/Products/Release-iphoneos/$name.app" "out/$a/Payload/"; (cd "out/$a" && zip -qry unsigned.ipa Payload && rm -r Payload)
-  xcrun simctl install "$ID" "dd/Build/Products/Release-iphonesimulator/$name.app"; xcrun simctl launch "$ID" "$id"; sleep 12; xcrun simctl io "$ID" screenshot "out/$a/screen.png"; xcrun simctl spawn "$ID" launchctl list | grep -q "$id" || { echo "$a closed by itself"; exit 1; }; xcrun simctl terminate "$ID" "$id"; echo "ok $a"; }
+  xcrun simctl install "$ID" "dd/Build/Products/Release-iphonesimulator/$name.app"; xcrun simctl launch "$ID" "$id"; sleep 12; xcrun simctl io "$ID" screenshot "out/$a/screen.png"; xcrun simctl spawn "$ID" launchctl list | grep "$id" >/dev/null || { echo "$a closed by itself"; exit 1; }; xcrun simctl terminate "$ID" "$id"; echo "ok $a"; }
 one "$1"
