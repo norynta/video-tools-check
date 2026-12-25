@@ -5,7 +5,7 @@ const done = arguments[arguments.length - 1], secs = arguments[0], shot = argume
   const wait = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), t0 = Date.now(), left = () => Date.now() - t0 < secs * 1000;
   while (!q('#fields')?.children.length && left()) await wait(200);
   for (const b of [...document.querySelectorAll('.pickfile button')].filter(b => b.dataset.sample != null || /sample/i.test(b.textContent))) { b.click(); await wait(300); while (/loading/i.test(q('#msg').textContent) && left()) await wait(200); await wait(700); }
-  const job = q('.job button'); if (job && document.body.dataset.tool.match(/clip-finder|bleep|subtitle-file/)) { await wait(500); job.click(); await wait(500); while (job.disabled && left()) await wait(300); if (q('#msg').className.includes('err')) throw new Error('listen: ' + q('#msg').textContent); }
+  const job = q('.job button'); if (job && document.body.dataset.tool.match(/auto-captions|clip-finder|bleep|subtitle-file/)) { await wait(500); job.click(); await wait(500); while (job.disabled && left()) await wait(300); if (q('#msg').className.includes('err')) throw new Error('listen: ' + q('#msg').textContent); }
   while (q('#make').disabled && left()) { await wait(200); if (q('#msg').className.includes('err')) { await wait(1500); if (q('#make').disabled) throw new Error(q('#msg').textContent); } }
   const a = Date.now(); q('#make').click();
   while (!q('#result .out') && left()) { await wait(250); if (q('#msg').className.includes('err')) throw new Error(q('#msg').textContent); }
