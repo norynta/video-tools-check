@@ -3,8 +3,8 @@ on: { push: { branches: [transcribe] } }
 permissions: { contents: read }
 jobs:
   real:
-    strategy: { fail-fast: false, matrix: { include: [{ w: safari, m: normal, t: 0 }, { w: safari, m: long, t: 0 }, { w: ios, m: normal, t: 0 }] } }
-    runs-on: macos-26
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-15, w: safari, m: normal, t: 0 }, { os: macos-14, w: safari, m: normal, t: 0 }] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -21,26 +21,4 @@ jobs:
       - run: node real.mjs ${{ matrix.w }} ${{ matrix.m }} ${{ matrix.t }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "real-${{ matrix.w }}-${{ matrix.m }}-${{ matrix.t }}", path: shots, retention-days: 7 }
-  pages:
-    strategy: { fail-fast: false, matrix: { include: [{ os: ubuntu-latest, where: chrome, kind: basics }, { os: ubuntu-latest, where: firefox, kind: basics }, { os: windows-latest, where: msedge, kind: basics }, { os: ubuntu-latest, where: chrome, kind: normal }, { os: ubuntu-latest, where: chrome, kind: better }] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
-    defaults: { run: { shell: bash } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm install --no-audit --no-fund
-      - run: bash build-ai.sh
-        shell: bash
-      - run: ffmpeg -version || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg) || brew install ffmpeg || choco install ffmpeg -y
-        shell: bash
-      - run: python3 audio.py || python audio.py
-        shell: bash
-      - if: matrix.where == 'firefox' || matrix.where == 'webkit'
-        run: npx playwright install --with-deps ${{ matrix.where }}
-      - run: node transcribe.mjs ${{ matrix.where }} ${{ matrix.kind }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ matrix.os }}-${{ matrix.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }
+        with: { name: "real-${{ matrix.os }}-${{ matrix.w }}-${{ matrix.m }}-${{ matrix.t }}", path: shots, retention-days: 7 }
