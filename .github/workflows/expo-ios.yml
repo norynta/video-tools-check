@@ -1,0 +1,24 @@
+# Builds the iPhone version of Norynta's other phone apps and opens each one on a simulator. Branch "expo" holds expo/<app>: app.json, assets and the finished app code.
+# Nothing here is signed or uploaded to a store. The build for real iPhones is kept as an artifact and is signed elsewhere.
+name: Expo iPhone
+on:
+  workflow_dispatch:
+    inputs:
+      mac: { description: Mac machine, default: 'macos-26' }
+      parts: { description: 'JSON list, each item is one job', default: '["bendwren cdl courtfinch forkfinch", "pennyheron plusheron quitwren repheron", "recipes streakwren talk"]' }
+permissions: { contents: read }
+jobs:
+  ios:
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { apps: '${{ fromJSON(inputs.parts) }}' } }
+    defaults: { run: { working-directory: expo } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+      - run: bash build.sh ${{ matrix.apps }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'expo-ios-${{ strategy.job-index }}', path: expo/out, retention-days: 14 }
