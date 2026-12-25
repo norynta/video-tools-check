@@ -11,6 +11,6 @@ const done = arguments[arguments.length - 1], secs = arguments[0], shot = argume
   while (!q('#result .out') && left()) { await wait(250); if (q('#msg').className.includes('err')) throw new Error(q('#msg').textContent); }
   if (!q('#result .out')) throw new Error('time ran out: ' + q('#msg').textContent);
   const took = (Date.now() - a) / 1000, info = q('#result .out p').textContent, m = q('#result .out video'); let d = null;
-  if (m) { m.muted = true; m.load(); for (let i = 0; i < 60 && !(m.duration > 0); i++) await wait(100); await m.play().catch(() => {}); await wait(700); d = { secs: m.duration, w: m.videoWidth, h: m.videoHeight, plays: m.currentTime > 0 }; m.pause(); if (!(d.secs > 0 && d.w > 0)) throw new Error('the made video does not open: ' + info); }
+  if (m) { m.muted = true; m.load(); for (let i = 0; i < 60 && !(m.duration > 0); i++) await wait(100); await m.play().catch(() => {}); for (let i = 0; i < 40 && !(m.currentTime > 0); i++) await wait(100); d = { secs: m.duration, w: m.videoWidth, h: m.videoHeight, plays: m.currentTime > 0 }; m.pause(); if (!(d.secs > 0 && d.w > 0)) throw new Error('the made video does not open: ' + info); }
   return { ok: true, took, info, video: d };
 })().then(done, e => done({ ok: false, error: String(e.message || e).slice(0, 300), msg: document.querySelector('#msg')?.textContent }));`;
