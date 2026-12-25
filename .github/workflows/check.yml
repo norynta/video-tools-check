@@ -5,7 +5,7 @@ on:
       only: { description: 'Tools to check, with commas (empty: all)', default: '' }
       where: { description: 'Kinds to run: desktop, mac, iphone, android', default: 'desktop mac iphone android' }
       mac: { description: 'Mac machine', default: 'macos-26-intel' }
-      base: { description: Address, default: 'https://norynta.com/try/video/' }
+      base: { description: 'Address (empty: site/ in this branch, or the live site)', default: '' }
 permissions: { contents: read }
 env: { ONLY: '${{ inputs.only }}', BASE: '${{ inputs.base }}' }
 jobs:
