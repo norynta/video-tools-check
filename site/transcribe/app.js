@@ -7,7 +7,8 @@ const open = full('transcribe') || active(), cap = open ? L.FULL : L.FREE, jobs 
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'msg err' : 'msg'; };
 // Safari's engine crashes with many threads, so it gets fewer.
 const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent), cores = navigator.hardwareConcurrency || 2, THREADS = safari ? 1 : Math.min(8, Math.max(1, cores - 1));
-let running = false, stop = false, worker = null, wait = null, next = 0, lock = null;
+const phone = safari && (/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1);
+let running = false, stop = false, worker = null, workerGpu = null, wait = null, next = 0, lock = null;
 
 const LANGS = 'en zh es fr de pt it ja ko ru ar hi id tr vi th pl nl uk sv da no fi cs sk hu ro bg hr sr sl el he fa ur bn ta te ml mr ms tl et lv lt ca gl'.split(' ');
 const label = c => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(c); } catch { return c; } };
@@ -18,7 +19,7 @@ function start() { worker = new Worker(new URL('./worker.js', import.meta.url), 
   if (wait?.id === data.id) { const w = wait; wait = null; data.error ? w.no(new Error(data.error)) : w.ok(data.chunks); }
 }; worker.onerror = () => end('This browser could not start the listener. Update it, or use Chrome or Edge on a computer.'); }
 function end(why) { worker?.terminate(); worker = null; const w = wait; wait = null; w?.no(new Error(why)); }
-const listen = (pcm, o) => new Promise((ok, no) => { if (!worker) start(); wait = { id: ++next, ok, no }; worker.postMessage({ id: next, pcm, ...o }, [pcm.buffer]); });
+const listen = (pcm, o) => new Promise((ok, no) => { const g = o.mode === 'best'; if (worker && workerGpu !== g) { worker.terminate(); worker = null; } if (!worker) { workerGpu = g; start(); } wait = { id: ++next, ok, no }; worker.postMessage({ id: next, pcm, ...o }, [pcm.buffer]); });
 
 async function read(file) {
   let t, dur; try { const i = new Input({ source: new BlobSource(file), formats: ALL_FORMATS }); t = await i.getPrimaryAudioTrack(); dur = await i.computeDuration(); } catch { throw new Error('This file could not be opened. Use MP3, M4A, WAV, FLAC, OGG, MP4, MOV or WebM.'); }
@@ -86,6 +87,8 @@ addEventListener('beforeunload', e => { if (running || ready().some(j => !j.save
 $('#limit').textContent = open ? `Full version: up to ${L.FULL.files} files at once, ${L.FULL.minutes / 60} hours each.` : `Free: one file at a time, up to ${L.FREE.minutes} minutes each, as many as you like.`;
 // The large model needs a graphics card with 16-bit numbers, and a browser that lets the speech code wait for it.
 (async () => { if (safari || !('Suspending' in WebAssembly)) return; const a = await navigator.gpu?.requestAdapter(); if (!a?.features.has('shader-f16') || a.info?.isFallbackAdapter || a.isFallbackAdapter) return; $('#mode').append(el('option', { value: 'best', text: 'Most accurate (graphics card, 560 MB download)' })); })().catch(() => {});
-if (active() && !full('transcribe')) $('#shop').hidden = true;
+// Tried only on a simulated iPhone, and only on Normal: nothing is sold there. A buyer's own link still opens.
+if (phone) { $('#mode option[value=better]').remove(); say('On an iPhone or iPad, start with a short recording and keep this page open.'); }
+if (active() && !full('transcribe') || phone && !new URLSearchParams(location.search).has('ref')) $('#shop').hidden = true;
 else shop({ slug: 'transcribe', price: 19, box: $('#shop'), track, lines: ['Up to 100 files in one go', 'Recordings of up to 3 hours each', 'All transcripts in one ZIP: TXT, SRT and VTT', 'No monthly limit on minutes, because your own computer does the work'] });
 track('pageview');
