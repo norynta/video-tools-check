@@ -8,7 +8,14 @@ export function cutAt(pcm, rate = RATE) {
   for (let i = first; i + n <= pcm.length; i += n) { let s = 0; for (let j = i; j < i + n; j++) s += pcm[j] * pcm[j]; if (s < low) { low = s; best = i + (n >> 1); } }
   return best;
 }
-export const silent = pcm => { let top = 0; for (const x of pcm) { const a = Math.abs(x); if (a > top) top = a; } return top < 0.004; };
+// Where the sound starts and ends in a window, or null when there is none. The model gives wrong times after a long silence, so it is cut off first.
+export function sound(pcm, rate = RATE) {
+  const n = Math.round(rate / 10), lv = []; let top = 0;
+  for (let i = 0; i < pcm.length; i += n) { let s = 0, z = Math.min(pcm.length, i + n); for (let j = i; j < z; j++) s += pcm[j] * pcm[j]; lv.push(Math.sqrt(s / (z - i))); top = Math.max(top, lv.at(-1)); }
+  if (top < 0.002) return null;
+  const on = x => x > Math.max(0.0005, top * 0.02);
+  return [Math.max(0, lv.findIndex(on) - 3) * n, Math.min(pcm.length, (lv.findLastIndex(on) + 4) * n)];
+}
 
 // Model output for one window → lines with times in the whole file.
 export function place(chunks, at, len) {
@@ -20,8 +27,10 @@ export function place(chunks, at, len) {
   }
   return out;
 }
-// Speech models sometimes repeat one line many times over music or noise. Two in a row can be real, more is not.
-export const tidy = lines => lines.filter((l, i) => !(i > 1 && l.text === lines[i - 1].text && l.text === lines[i - 2].text));
+// Speech models sometimes repeat one line many times over music or noise. Two right after each other can be real, more is not.
+export function tidy(lines) {
+  let n = 0; return lines.filter((l, i) => { const p = lines[i - 1]; n = p && p.text === l.text && l.a - p.b < 2 ? n + 1 : 0; return n < 2; });
+}
 
 const pad = (n, w = 2) => String(n).padStart(w, '0');
 export function clock(t, dot = ',') { const ms = Math.round(t * 1000); return `${pad(Math.floor(ms / 36e5))}:${pad(Math.floor(ms / 6e4) % 60)}:${pad(Math.floor(ms / 1000) % 60)}${dot}${pad(ms % 1000, 3)}`; }

@@ -40,12 +40,13 @@ async function work(j) {
     if (stop) throw new Error('Stopped.');
     let pcm = await part(sink, at, Math.min(dur, at + L.WINDOW)); if (at + L.WINDOW < dur) pcm = pcm.slice(0, L.cutAt(pcm));
     const len = pcm.length / L.RATE; if (!len) break;
-    if (!L.silent(pcm)) lines.push(...L.place(await listen(pcm, o), at, len));
+    const w = L.sound(pcm); if (w) lines.push(...L.place(await listen(pcm.slice(...w), o), at + w[0] / L.RATE, (w[1] - w[0]) / L.RATE));
     at += len; if (!t0) { t0 = performance.now(); from = at; } // the first part also loads the model, so it does not count for the time left
     const left = at > from ? (dur - at) * (performance.now() - t0) / 1000 / (at - from) : 0;
     j.note(`${Math.min(99, Math.round(at / dur * 100))}%${left > 5 ? `, about ${left < 90 ? Math.ceil(left / 5) * 5 + ' seconds' : Math.ceil(left / 60) + ' minutes'} left` : ''}`); say(`Listening to ${j.file.name}`);
   }
-  j.lines = L.tidy(lines); if (!j.lines.length) throw new Error('We heard no speech in this file.');
+  if (!lines.length) throw new Error('We heard no speech in this file.');
+  j.lines = L.tidy(lines);
 }
 function done(j) {
   const base = L.names([j.file.name])[0], b = (t, f, type) => el('button', { type: 'button', class: 'btn secondary small', text: t, onclick: () => { j.saved = true; download(`${base}.${t.toLowerCase()}`, f(), type); } });
