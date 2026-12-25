@@ -1,6 +1,6 @@
 // Test builds only (CHECK=1): walks through some tools, makes a video in each and prints a line that starts with CHECK.
 import { inPage } from '../../page.js';
-const LIST = ['quiz-video', 'post-story', 'auto-captions', 'vertical-video', 'photo-slideshow', 'ball-race', 'cover-maker'], at = +(localStorage.getItem('check') || 0), print = s => console.log('CHECK ' + s), wait = ms => new Promise(r => setTimeout(r, ms));
+const LIST = CHECK_LIST, at = +(localStorage.getItem('check') || 0), print = s => console.log('CHECK ' + s), wait = ms => new Promise(r => setTimeout(r, ms));
 const go = n => { localStorage.setItem('check', n); if (n >= LIST.length) return print('end'); location.href = `/try/video/${LIST[n]}/index.html`; };
 addEventListener('load', async () => {
   const slug = document.body.dataset.tool; await wait(1500); if (!slug) { print(`start ${navigator.userAgent.slice(0, 120)} native=${!!window.nativeApp?.talk} tools=${document.querySelectorAll('.reel a').length} frames=${typeof VideoEncoder}`); return go(at < LIST.length ? at : LIST.length); }

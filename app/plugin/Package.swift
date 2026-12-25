@@ -8,7 +8,7 @@ let package = Package(
     dependencies: [.package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0")],
     targets: [
         .binaryTarget(name: "onnxruntime", path: "ios/Frameworks/onnxruntime.xcframework"),
-        .target(name: "OrtBridge", dependencies: ["onnxruntime"], path: "ios/Sources/OrtBridge", linkerSettings: [.linkedLibrary("c++"), .linkedFramework("Foundation"), .linkedFramework("CoreML")]),
+        .target(name: "OrtBridge", dependencies: ["onnxruntime"], path: "ios/Sources/OrtBridge", linkerSettings: [.linkedLibrary("c++"), .linkedLibrary("sqlite3"), .linkedLibrary("z"), .linkedFramework("Foundation"), .linkedFramework("CoreML")]),
         .target(name: "PhonePlugin", dependencies: ["OrtBridge", .product(name: "Capacitor", package: "capacitor")], path: "ios/Sources/PhonePlugin")
     ],
     cxxLanguageStandard: .cxx17
