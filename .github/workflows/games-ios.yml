@@ -4,13 +4,16 @@ permissions: { contents: read }
 concurrency: { group: games-ios, cancel-in-progress: true }
 jobs:
   ios:
-    runs-on: macos-26
+    # GitHub sometimes has no free Mac of one kind, so ask for two kinds. One result is enough.
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15-intel] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 90
     env: { BUILD: '${{ github.run_number }}' }
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app /Applications/Xcode.app 2>/dev/null | grep -v beta | sort -V | tail -1)" && xcodebuild -version
       - run: bash build.sh $(cat batch.txt)
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: games-ios, path: out, retention-days: 14 }
+        with: { name: 'games-ios-${{ matrix.mac }}', path: out, retention-days: 14 }
