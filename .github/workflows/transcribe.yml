@@ -3,9 +3,9 @@ on: { push: { branches: [transcribe] } }
 permissions: { contents: read }
 jobs:
   check:
-    strategy: { fail-fast: false, matrix: { include: [{ os: ubuntu-latest, where: chrome, kind: quick }, { os: ubuntu-latest, where: chrome, kind: long }, { os: ubuntu-latest, where: firefox, kind: quick }, { os: windows-latest, where: msedge, kind: quick }, { os: macos-26, where: chrome, kind: quick }, { os: macos-26, where: webkit, kind: quick }] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { kind: [basics, normal, better, long], m: [{ os: ubuntu-latest, where: chrome }, { os: ubuntu-latest, where: firefox }, { os: windows-latest, where: msedge }, { os: macos-26, where: webkit }], exclude: [{ kind: long, m: { os: ubuntu-latest, where: firefox } }, { kind: long, m: { os: macos-26, where: webkit } }, { kind: better, m: { os: macos-26, where: webkit } }] } }
+    runs-on: ${{ matrix.m.os }}
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,13 +13,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: bash build-ai.sh
         shell: bash
-      - run: ffmpeg -version || brew install ffmpeg || choco install ffmpeg -y
+      - run: ffmpeg -version || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg) || brew install ffmpeg || choco install ffmpeg -y
         shell: bash
       - run: python3 audio.py || python audio.py
         shell: bash
-      - if: matrix.where == 'firefox' || matrix.where == 'webkit'
-        run: npx playwright install --with-deps ${{ matrix.where }}
-      - run: node transcribe.mjs ${{ matrix.where }} ${{ matrix.kind }}
+      - if: matrix.m.where == 'firefox' || matrix.m.where == 'webkit'
+        run: npx playwright install --with-deps ${{ matrix.m.where }}
+      - run: node transcribe.mjs ${{ matrix.m.where }} ${{ matrix.kind }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ matrix.os }}-${{ matrix.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }
+        with: { name: "shots-${{ matrix.m.os }}-${{ matrix.m.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }
