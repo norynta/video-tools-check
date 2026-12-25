@@ -2,6 +2,7 @@
 import { inPage } from '../../page.js';
 const LIST = CHECK_LIST, at = +(localStorage.getItem('check') || 0), print = s => console.log('CHECK ' + s), wait = ms => new Promise(r => setTimeout(r, ms));
 const go = n => { localStorage.setItem('check', n); if (n >= LIST.length) return print('end'); location.href = `/try/video/${LIST[n]}/index.html`; };
+const warn = console.warn; console.warn = (...a) => { warn(...a); if (/new try/.test(a[0])) print('note ' + a.join(' ')); };
 addEventListener('load', async () => {
   const slug = document.body.dataset.tool; await wait(1500); if (!slug) { print(`start ${navigator.userAgent.slice(0, 120)} native=${!!window.nativeApp?.talk} tools=${document.querySelectorAll('.reel a').length} frames=${typeof VideoEncoder}`); return go(at < LIST.length ? at : LIST.length); }
   if (slug !== LIST[at]) return go(at);
