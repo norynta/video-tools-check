@@ -3,30 +3,47 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: 'Tools to check, with commas (empty: all)', default: '' }
+      where: { description: 'Kinds to run: desktop, mac, iphone, android', default: 'desktop mac iphone android' }
+      mac: { description: 'Mac machine', default: 'macos-26-intel' }
       base: { description: Address, default: 'https://norynta.com/try/video/' }
 permissions: { contents: read }
 env: { ONLY: '${{ inputs.only }}', BASE: '${{ inputs.base }}' }
 jobs:
   desktop:
-    strategy: { fail-fast: false, matrix: { where: [safari, msedge, chrome, firefox], part: ['0/2', '1/2'] } }
-    runs-on: ${{ matrix.where == 'safari' && 'macos-26' || 'windows-latest' }}
+    strategy: { fail-fast: false, matrix: { where: [msedge, chrome, firefox], part: ['0/2', '1/2'] } }
+    if: contains(inputs.where, 'desktop')
+    runs-on: windows-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
-      - if: matrix.where == 'safari'
-        run: sudo safaridriver --enable
       - if: matrix.where == 'firefox'
         run: npx playwright install firefox
       - run: node run.mjs ${{ matrix.where }} ${{ matrix.part }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.where }}-${{ strategy.job-index }}", path: shots, retention-days: 7 }
+  mac:
+    strategy: { fail-fast: false, matrix: { part: ['0/2', '1/2'] } }
+    if: contains(inputs.where, 'mac')
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: sudo safaridriver --enable
+      - run: node run.mjs safari ${{ matrix.part }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-safari-${{ strategy.job-index }}", path: shots, retention-days: 7 }
   iphone:
     strategy: { fail-fast: false, matrix: { part: ['0/3', '1/3', '2/3'] } }
-    runs-on: macos-26
+    if: contains(inputs.where, 'iphone')
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +59,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: "shots-ios-${{ strategy.job-index }}", path: shots, retention-days: 7 }
   android:
+    if: contains(inputs.where, 'android')
     strategy: { fail-fast: false, matrix: { part: ['0/3', '1/3', '2/3'] } }
     runs-on: ubuntu-latest
     timeout-minutes: 45
