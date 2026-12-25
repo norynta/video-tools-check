@@ -7,11 +7,11 @@
 #work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
 #fields{display:grid;gap:16px}#fields h2{margin:16px 0 0}#fields input[type=range]{padding:0;accent-color:var(--accent);height:32px}#fields b{color:var(--fg);font-variant-numeric:tabular-nums}
 .pickfile{border:1px dashed var(--muted);border-radius:10px;padding:14px}.pickfile .btns,.job{margin:10px 0 0}.src{font-size:13px;color:var(--muted);margin:4px 0}
-#fields .tabs{margin:6px 0 0}#fields .tabs button{font-size:14px;padding:7px 12px;text-align:left}
+#fields .tabs{margin:6px 0 0}#fields .tabs button{font-size:14px;padding:7px 12px;min-height:44px;text-align:left}
 #stage{position:sticky;top:12px}#cv{display:block;width:100%;max-height:62vh;object-fit:contain;background:#101010;border-radius:14px;aspect-ratio:9/16}
 #seek{padding:0;accent-color:var(--accent);height:32px}.bar2{display:flex;gap:10px;align-items:center;margin-top:8px}.bar2 .btn{min-width:84px;flex:none;white-space:nowrap}.bar2 input{min-width:60px;flex:1}#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);white-space:nowrap}
 #make,#all{width:100%;margin-top:10px}#make:disabled{opacity:.45;cursor:default}#note,#offer p{font-size:14px;margin:8px 0}#msg{min-height:1.6em}
-#scenes{margin:10px 0 0}#scenes button{padding:6px 12px;font-size:14px}
+#scenes{margin:10px 0 0}#scenes button{padding:6px 12px;font-size:15px;min-height:44px}
 .out{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 18px}.out video,.out img{width:220px;max-width:100%;max-height:390px;border-radius:12px;background:#000}
 .reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}.reel a{text-decoration:none;color:var(--fg);display:block;border-radius:14px;padding:4px;margin:-4px;transition:background .15s}.reel a:hover{background:rgba(127,127,127,.08)}.reel a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.reel img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#17132b;transition:transform .2s,box-shadow .2s}.reel a:hover img{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.22)}.reel b{display:block;margin-top:8px;line-height:1.3}.reel span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
 @media(prefers-reduced-motion:reduce){.reel img{transition:none}}
