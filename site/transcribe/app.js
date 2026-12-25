@@ -5,6 +5,8 @@ import { Input, ALL_FORMATS, BlobSource, AudioBufferSink } from '/try/video/vend
 import * as L from './logic.js';
 const open = full('transcribe') || active(), cap = open ? L.FULL : L.FREE, jobs = [], msg = $('#msg'), list = $('#list');
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'msg err' : 'msg'; };
+// Safari's engine crashes with many threads, so it gets fewer.
+const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent), cores = navigator.hardwareConcurrency || 2, THREADS = safari ? 1 : Math.min(8, Math.max(1, cores - 1));
 let running = false, stop = false, worker = null, wait = null, next = 0, lock = null;
 
 const LANGS = 'en zh es fr de pt it ja ko ru ar hi id tr vi th pl nl uk sv da no fi cs sk hu ro bg hr sr sl el he fa ur bn ta te ml mr ms tl et lv lt ca gl'.split(' ');
@@ -35,7 +37,7 @@ async function part(sink, from, to) { // one voice at 16 kHz; only this part is 
 async function work(j) {
   const { dur, sink } = await read(j.file); j.dur = dur;
   if (dur > cap.minutes * 60 + 1) throw new Error(open ? `This recording is longer than ${L.FULL.minutes / 60} hours. Split it first.` : `This recording is longer than ${L.FREE.minutes} minutes. The full version takes ${L.FULL.minutes / 60} hours.`);
-  const o = { lang: $('#lang').value, better: $('#better').checked }, lines = []; let at = 0, t0 = 0, from = 0;
+  const o = { lang: $('#lang').value, mode: $('#mode').value, threads: THREADS }, lines = []; let at = 0, t0 = 0, from = 0;
   while (at < dur - 0.05) {
     if (stop) throw new Error('Stopped.');
     let pcm = await part(sink, at, Math.min(dur, at + L.WINDOW)); if (at + L.WINDOW < dur) pcm = pcm.slice(0, L.cutAt(pcm));
@@ -59,14 +61,14 @@ $('#zip').onclick = () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); js.forEach(j => { j.saved = true; }); track('try_export');
 };
 async function go() {
-  if (running) return; running = true; stop = false; track('try_use'); $('#stop').hidden = false; $('#lang').disabled = $('#better').disabled = true;
+  if (running) return; running = true; stop = false; track('try_use'); $('#stop').hidden = false; $('#lang').disabled = $('#mode').disabled = true;
   try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the screen may go dark */ }
   for (let j; !stop && (j = jobs.find(x => !x.over));) {
     try { j.note('Opening…'); await work(j); j.note(`Done, ${L.short(j.dur)} of sound`); done(j); } catch (e) { j.note(e.message, 1); }
     j.over = true; $('#zip').hidden = !open || ready().length < 2;
   }
   if (stop) for (const j of jobs) if (!j.over) { j.over = true; j.note('Stopped.', 1); }
-  running = false; $('#stop').hidden = true; $('#lang').disabled = $('#better').disabled = false; lock?.release?.().catch(() => {}); lock = null;
+  running = false; $('#stop').hidden = true; $('#lang').disabled = $('#mode').disabled = false; lock?.release?.().catch(() => {}); lock = null;
   const n = ready().length; say(n ? `${n} of ${jobs.length} ${jobs.length === 1 ? 'file' : 'files'} ready. Your ${jobs.length === 1 ? 'recording' : 'recordings'} never left this device.` : 'No file could be transcribed.', !n);
 }
 $('#stop').onclick = () => { stop = true; end('Stopped.'); };
@@ -82,9 +84,8 @@ const pick = $('#file'), drop = $('#drop'); pick.multiple = open; pick.onchange 
 for (const t of ['dragover', 'dragleave', 'drop']) drop.addEventListener(t, e => { e.preventDefault(); drop.classList.toggle('over', t === 'dragover'); if (t === 'drop') add(e.dataTransfer.files); });
 addEventListener('beforeunload', e => { if (running || ready().some(j => !j.saved)) e.preventDefault(); });
 $('#limit').textContent = open ? `Full version: up to ${L.FULL.files} files at once, ${L.FULL.minutes / 60} hours each.` : `Free: one file at a time, up to ${L.FREE.minutes} minutes each, as many as you like.`;
-// The listener crashes in Safari's engine, which every iPhone browser uses too. Do not take files or money there. A buyer's own link still opens.
-const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
-if (safari) { $('#drop').hidden = $('.set').hidden = true; say('This tool does not work in Safari or on an iPhone or iPad yet. Open this page in Chrome, Edge or Firefox on a computer.', 1); }
-if (active() && !full('transcribe') || safari && !new URLSearchParams(location.search).has('ref')) $('#shop').hidden = true;
+// The large model needs a graphics card with 16-bit numbers, and a browser that lets the speech code wait for it.
+(async () => { if (safari || !('Suspending' in WebAssembly)) return; const a = await navigator.gpu?.requestAdapter(); if (!a?.features.has('shader-f16') || a.info?.isFallbackAdapter || a.isFallbackAdapter) return; $('#mode').append(el('option', { value: 'best', text: 'Most accurate (graphics card, 560 MB download)' })); })().catch(() => {});
+if (active() && !full('transcribe')) $('#shop').hidden = true;
 else shop({ slug: 'transcribe', price: 19, box: $('#shop'), track, lines: ['Up to 100 files in one go', 'Recordings of up to 3 hours each', 'All transcripts in one ZIP: TXT, SRT and VTT', 'No monthly limit on minutes, because your own computer does the work'] });
 track('pageview');

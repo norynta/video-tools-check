@@ -2,25 +2,23 @@ name: Transcribe
 on: { push: { branches: [transcribe] } }
 permissions: { contents: read }
 jobs:
-  check:
-    strategy: { fail-fast: false, matrix: { kind: [basics], m: [{ os: ubuntu-latest, where: chrome }, { os: ubuntu-latest, where: firefox }, { os: windows-latest, where: msedge }, { os: ubuntu-latest, where: webkit }], exclude: [{ kind: normal, m: { os: ubuntu-latest, where: webkit } }, { kind: long, m: { os: ubuntu-latest, where: firefox } }, { kind: long, m: { os: ubuntu-latest, where: webkit } }, { kind: better, m: { os: ubuntu-latest, where: webkit } }] } }
-    runs-on: ${{ matrix.m.os }}
-    timeout-minutes: 50
+  real:
+    strategy: { fail-fast: false, matrix: { include: [{ w: safari, m: normal, t: 1 }, { w: safari, m: normal, t: 2 }, { w: safari, m: better, t: 1 }, { w: ios, m: normal, t: 1 }, { w: chrome, m: best, t: 0 }] } }
+    runs-on: macos-26
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm install --no-audit --no-fund
-      - run: bash build-ai.sh
-        shell: bash
-      - run: ffmpeg -version || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg) || brew install ffmpeg || choco install ffmpeg -y
-        shell: bash
-      - run: python3 audio.py || python audio.py
-        shell: bash
-      - if: matrix.m.where == 'firefox' || matrix.m.where == 'webkit'
-        run: npx playwright install --with-deps ${{ matrix.m.where }}
-      - env: { BASE: 'https://norynta.com/transcribe/' }
-        run: node transcribe.mjs ${{ matrix.m.where }} ${{ matrix.kind }}
+      - run: npm install --no-audit --no-fund & (ffmpeg -version > /dev/null || brew install -q ffmpeg) & wait
+      - run: bash build-ai.sh & python3 audio.py & wait
+      - if: matrix.w == 'ios'
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s).devices;const k=Object.keys(d).filter(k=>/iOS/.test(k)&&d[k].some(x=>/^iPhone/.test(x.name))).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).at(-1);console.log(d[k].find(x=>/^iPhone/.test(x.name)).udid)})')
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b | tail -1
+      - if: matrix.w != 'chrome'
+        run: sudo safaridriver --enable
+      - run: node real.mjs ${{ matrix.w }} ${{ matrix.m }} ${{ matrix.t }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ matrix.m.os }}-${{ matrix.m.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }
+        with: { name: "real-${{ matrix.w }}-${{ matrix.m }}-${{ matrix.t }}", path: shots, retention-days: 7 }
