@@ -1,0 +1,21 @@
+name: Film
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: 'JSON list, each item is one job with one or more tools', default: '["auto-captions", "clip-finder", "quiz-video true-or-false emoji-quiz"]' }
+permissions: { contents: read }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { tools: '${{ fromJSON(inputs.parts) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund && bash build-ai.sh
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+      - run: node film.mjs "${{ matrix.tools }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'film-${{ strategy.job-index }}', path: shots, retention-days: 7 }
