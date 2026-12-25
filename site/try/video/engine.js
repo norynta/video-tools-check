@@ -86,7 +86,9 @@ const canFrame = (cv, o) => { if (globalThis.rawFrames > (o ? 1 : 0)) return fal
 const plain = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const even = n => Math.max(2, Math.round(n / 2) * 2);
 // A phone's video encoder can stop in the middle, for example when another app takes it. One new try is usually enough.
-export async function make(scene, o) { try { return await once(scene, o); } catch (e) { if (o.stop?.() || !/encod/i.test(`${e?.name} ${e?.message}`) || /cannot write video/.test(e?.message)) throw e; await new Promise(r => setTimeout(r, 800)); return once(scene, o); } }
+// Safari reports it as an encoding error or as "The object is in an invalid state", depending on the moment.
+export const again = e => /encod|invalid ?state/i.test(`${e?.name} ${e?.message}`) && !/cannot write video/.test(e?.message);
+export async function make(scene, o) { try { return await once(scene, o); } catch (e) { if (o.stop?.() || !again(e)) throw e; console.warn('Video: new try after', e?.name, e?.message); await new Promise(r => setTimeout(r, 800)); return once(scene, o); } }
 async function once(scene, { free, short = 1080, onProgress = () => {}, stop = () => false }) {
   const k = Math.min(1, short / Math.min(scene.W, scene.H)), w = even(scene.W * k), h = even(scene.H * k), fps = scene.fps || 30, bitrate = scene.bitrate || Math.round(w * h * fps * 0.11);
   const codec = await getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9', 'av1'], { width: w, height: h, bitrate }); if (!codec) throw new Error(T('This browser cannot write video at this size. Try a current Chrome, Edge or Safari.'));
