@@ -90,6 +90,13 @@ export function keepParts(db, dur, { sens = 40, min = 0.4, pad = 0.1 } = {}) {
   for (let i = 1; i < w.length; i++) if (w[i][0] < w[i - 1][1]) w[i][0] = w[i - 1][1];
   return w.length ? w : [[0, dur]];
 }
+export function withWords(parts, words) { // the kept parts, made longer where they would cut into a word
+  const all = [...parts, ...words.map(w => [Math.max(0, w.a - 0.04), Math.min(w.b, w.a + 1.2) + 0.06])].sort((x, y) => x[0] - y[0]), out = [];
+  for (const [a, b] of all) { const p = out.at(-1); if (p && a <= p[1] + 0.12) p[1] = Math.max(p[1], b); else out.push([a, b]); } return out;
+}
+export const inPart = (parts, a, b) => parts.map(([x, y]) => [Math.max(a, x), Math.min(b, y)]).filter(([x, y]) => y - x > 0.05);
+export function toCut(parts, t) { let at = 0; for (const [a, b] of parts) { if (t >= a && t < b) return at + t - a; at += b - a; } return null; } // where a moment of the file lands, or null if it was cut out
+export const strong = w => !!emojiFor(w) || /\d/.test(w); // words the captions show in a second color
 export const total = parts => parts.reduce((n, [a, b]) => n + b - a, 0);
 export function atCut(parts, t) { for (let i = 0; i < parts.length; i++) { const d = parts[i][1] - parts[i][0]; if (t < d || i === parts.length - 1) return { t: Math.min(parts[i][1] - 1e-3, parts[i][0] + t), i }; t -= d; } return { t: 0, i: 0 }; }
 export function cutWords(words, parts) {
@@ -153,8 +160,8 @@ export function splitParts(dur, len, db) { // cut near the wished length, at the
 const h = s => { let x = 2166136261; for (const c of String(s)) x = Math.imul(x ^ c.codePointAt(0), 16777619); return x >>> 0; };
 export const rand = (seed, i = 0) => { let x = h(seed + ':' + i); x = Math.imul(x ^ (x >>> 15), 2246822507); x = Math.imul(x ^ (x >>> 13), 3266489909); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 export function quiz(text) {
-  return rowsOf(text).map((l, n) => { const [q, right, ...wrong] = cells(l); if (!q || !right || !wrong.length) throw new Error(T('Line {0} needs a question, the right answer and at least one wrong answer, with | between them.', n + 1));
-    const list = [right, ...wrong.slice(0, 3)].map((t, i) => ({ t, ok: !i, k: rand(l, i) })).sort((a, b) => a.k - b.k); return { q, list }; });
+  let last = -1; return rowsOf(text).map((l, n) => { const [q, right, ...wrong] = cells(l); if (!q || !right || !wrong.length) throw new Error(T('Line {0} needs a question, the right answer and at least one wrong answer, with | between them.', n + 1));
+    const list = [right, ...wrong.slice(0, 3)].map((t, i) => ({ t, ok: !i, k: rand(l, i) })).sort((a, b) => a.k - b.k); if (list.findIndex(x => x.ok) === last) list.push(list.shift()); last = list.findIndex(x => x.ok); return { q, list }; }); // never the same place twice in a row
 }
 export function choices(text) {
   return rowsOf(text).map((l, n) => { const [a, b, p] = cells(l); if (!a || !b) throw new Error(T('Line {0} needs two choices with | between them.', n + 1)); const v = p ? parseFloat(p) : null; if (p && !(v >= 0 && v <= 100)) throw new Error(T('Line {0}: the number must be between 0 and 100.', n + 1)); return { a, b, p: v }; });

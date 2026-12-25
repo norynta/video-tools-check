@@ -2,7 +2,7 @@
 // Only event names, the page path and a random per-load id are sent. Never pass anything a visitor typed to track().
 const BASE = 'https://vvrlxzbngxfxddywidoq.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_OwXT7OfwIGkuIn420mavVA_MsAkzZGf';
-const EVENTS = new Set(['pageview', 'try_use', 'try_export', 'try_vote_ok', 'pass_click', 'pass_open', 'share_click', 'share_sent', 'invite_start']);
+const EVENTS = new Set(['pageview', 'try_use', 'try_export', 'try_vote_ok', 'pass_click', 'pass_open', 'share_click', 'share_sent', 'invite_start', 'creator_start']);
 
 export const $ = (q, root = document) => root.querySelector(q);
 export function el(tag, props = {}, ...kids) {
@@ -67,8 +67,8 @@ export async function vote(e) {
   return false;
 }
 
-export function download(name, text, type = 'text/plain') {
-  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })), download: name });
+export function download(name, text, type = 'text/plain') { // text or a Blob
+  const a = el('a', { href: URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type: type + ';charset=utf-8' })), download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   track('try_export');

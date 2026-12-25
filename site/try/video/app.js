@@ -3,6 +3,7 @@ import { active, offer } from '../pass.js';
 import { TOOLS } from './tools.js';
 import * as E from './engine.js';
 import * as L from './logic.js';
+import * as D from './draw.js';
 import { parseCsv, copyButton } from '../kit.js';
 import { T, LANG, ready } from './i18n.js';
 import { tr, ideaBox } from './trends.js';
@@ -31,7 +32,7 @@ const heard = new WeakMap(), io = {
   talk: async (items, lang) => { const max = pro ? 4000 : 900, all = items.reduce((n, x) => n + x.text.length, 0); if (!items.length) return []; if (all > max) throw new Error(pro ? T('The built-in voice reads up to {0} letters at a time.', max) : T('The built-in voice reads up to {0} letters at a time. The pass raises this to 4,000.', max)); return native.talk ? native.talk(items, lang, a => say(Msg(a))) : ai('talk', { items: items.map(({ text, voice }) => ({ text, voice })), lang }); } };
 
 // ---- fields
-const clearLines = f => { if (f.k === 'file' && nodes.lines && tool.fields.some(x => x.type === 'job')) v.lines = nodes.lines.value = ''; }; // captions of the last video
+const clearLines = f => { if (f.k === 'file' && nodes.lines && tool.fields.some(x => x.type === 'job')) v.lines = nodes.lines.value = ''; if (f.k === 'file' && slug === 'auto-captions') v.title = nodes.title.value = ''; }; // captions of the last video
 const refresh = (wait = 300) => { clearTimeout(refresh.t); refresh.t = setTimeout(build, wait); };
 async function sampleFile(name, type) { const r = await fetch(`/try/video/${name}`); if (!r.ok) throw new Error(T('The sample did not load.')); return new File([await r.blob()], name, { type }); }
 function record(f) { // for the maker's own voice
@@ -39,14 +40,27 @@ function record(f) { // for the maker's own voice
   b.onclick = async () => { if (rec) return rec.stop(); try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); tracks = s.getTracks(); const got = []; rec = new MediaRecorder(s); rec.ondataavailable = e => got.push(e.data); rec.onstop = () => { tracks.forEach(t => t.stop()); const type = rec.mimeType.split(';')[0]; rec = null; b.textContent = T('Record again'); v[f.k] = new File(got, `recording.${type.includes('mp4') ? 'm4a' : 'webm'}`, { type }); say(T('Recording added.')); refresh(0); }; rec.start(); b.textContent = T('Stop'); say(T('Recording. Read your script aloud.')); } catch { rec = null; say(T('The microphone did not open. Allow it for this page, or add a file.'), 1); } };
   return b;
 }
+// Caption styles and colors are chosen from small live pictures. The chosen one moves.
+const PICTURE = {
+  style: { w: 900, h: 420, draw: (g, x, t) => { D.backdrop(g, 2, 900, 420, v.look || 'night'); const words = L.spread(T('Make people stop'), 0.1, 1.9); words.at(-1).key = true; D.captions(g, words, t % 2.2, 900, 420, { style: x, look: v.look || 'night', y: x === 'big' ? 0.58 : 0.5, u: x === 'big' ? 0.7 : 0.92 }); } },
+  look: { w: 1080, h: 1080, draw: (g, x, t) => { const p = D.LOOKS[x]; D.backdrop(g, t + 2, 1080, 1080, x); D.text(g, 'Aa', { x: 540, y: 420, w: 900, size: 400, fam: 'tall', color: p.hi }); g.fillStyle = p.card; D.roundRect(g, 190, 760, 700, 150, 50); g.fill(); g.fillStyle = p.on; D.roundRect(g, 290, 815, 500, 40, 20); g.fill(); } } };
+function pictures(f) {
+  const q = PICTURE[f.k], k = f.k === 'style' ? 0.3 : 0.14, items = f.options.map(([x, t]) => { const [name, ...more] = T(t).split(/[:：]/), about = more.join(':').trim() || name, wide = q.w * k, high = q.h * k, c = el('canvas', { width: wide, height: high, 'aria-hidden': 'true' }); return { x, c, b: el('button', { type: 'button', role: 'radio', title: about, onclick: () => choose(x) }, c, el('span', { text: name })) }; });
+  const paint = (i, t) => { const g = i.c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); q.draw(g, i.x, t); }, all = () => items.forEach(i => paint(i, 1.5)), mark = () => items.forEach(i => i.b.setAttribute('aria-checked', String(i.x === v[f.k])));
+  const choose = x => { v[f.k] = x; mark(); refresh(0); for (const r of redraw) r(); }, box = el('div', { class: 'pics ' + f.k, role: 'radiogroup', 'aria-label': f.label }, ...items.map(i => i.b)); v[f.k] = f.def || f.options[0][0]; mark(); redraw.push(all);
+  let seen = false; new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }).observe(box); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!seen || busy || halt || document.hidden) return; const i = items.find(i => i.x === v[f.k]); if (i) paint(i, performance.now() / 1000); }, 80);
+  return el('div', { class: 'picks' }, el('span', { text: f.label }), box);
+}
+const redraw = [];
 function field(o) {
   const f = { ...o, label: T(o.label), hint: o.hint && T(o.hint), unit: o.unit && (o.unit[0] === ' ' ? ' ' : '') + T(o.unit).trim(), def: typeof o.def === 'string' && !o.raw && !o.options ? T(o.def) : o.def };
   if (o.own || o.k === 'lang') if (!o.fix && o.options.some(x => x[0] === LANG)) f.def = LANG; // the page's own language first
   const set = x => { v[f.k] = x; refresh(); }; let node;
-  if (f.type === 'job') { const b = el('button', { type: 'button', class: 'btn secondary', text: f.label }); b.onclick = async () => { if (busy) return; busy = true; b.disabled = true; stopPlay(); io.short = ''; try { const r = await f.run(v, io); Object.assign(v, r); for (const k in r) if (nodes[k]) nodes[k].value = r[k]; say(io.short || T('Done.')); track('try_use'); busy = false; await build(true); } catch (e) { say(words(e), 1); } busy = false; b.disabled = false; }; return el('div', { class: 'btns job' }, b, f.voice ? el('span', { class: 'src', text: T('An AI voice. Say so when you post: TikTok and YouTube have a switch for it.') }) : null); }
+  if (f.type === 'job') { const b = el('button', { type: 'button', class: f.main ? 'btn' : 'btn secondary', text: f.label }); b.onclick = async () => { if (busy) return; busy = true; b.disabled = true; stopPlay(); io.short = ''; try { const r = await f.run(v, io); Object.assign(v, r); for (const k in r) if (nodes[k]) { if (nodes[k].type === 'checkbox') nodes[k].checked = r[k]; else nodes[k].value = r[k]; } say(io.short || T('Done.')); track('try_use'); busy = false; await build(true); } catch (e) { say(words(e), 1); } busy = false; b.disabled = false; }; return el('div', { class: 'btns job' }, b, f.voice ? el('span', { class: 'src', text: T('An AI voice. Say so when you post: TikTok and YouTube have a switch for it.') }) : null); }
   if (f.type === 'pick') { const box = el('div', { class: 'tabs' }), draw = () => box.replaceChildren(...f.from(v).map(t => el('button', { type: 'button', text: t, onclick: () => { v[f.k] = t; nodes[f.k].value = t; refresh(0); } }))); draw(); nodes.topic?.addEventListener('input', draw); return el('div', {}, el('p', { class: 'src', text: f.label }), box); }
   if (f.type === 'check') { node = el('input', { type: 'checkbox' }); node.checked = v[f.k] = !!f.def; node.onchange = () => set(node.checked); nodes[f.k] = node; return el('label', { class: 'check' }, node, f.label); }
   if (f.type === 'range') { const out = el('b'), show = () => { out.textContent = v[f.k] + (f.unit || ''); }; node = el('input', { type: 'range', min: f.min, max: f.max, step: 1 }); node.value = v[f.k] = f.def; show(); node.oninput = () => { set(+node.value); show(); }; nodes[f.k] = node; return el('label', {}, el('span', {}, f.label + ': ', out), node); }
+  if (f.type === 'select' && PICTURE[f.k]) return pictures(f);
   if (f.type === 'select') { node = el('select', {}, ...f.options.map(([x, t]) => el('option', { value: x, text: o.own ? t : T(t) }))); if (f.def) node.value = f.def; v[f.k] = node.value; node.onchange = () => set(node.value); }
   else if (/^files?$|^textfile$/.test(f.type)) {
     node = el('input', { type: 'file', accept: f.accept, multiple: f.type === 'files' }); node.onchange = async () => { const l = [...node.files]; if (!l.length) return; if (f.type === 'textfile') { v[f.into] = nodes[f.into].value = await l[0].text(); return refresh(0); } if (f.type === 'files' && l.length > f.max) say(T('Only the first {0} photos are used.', f.max)); v[f.k] = f.type === 'files' ? l.slice(0, f.max) : l[0]; delete v.words; clearLines(f); refresh(0); };
@@ -57,7 +71,7 @@ function field(o) {
 }
 // Today's searches turned into ready text for this tool
 function useIdea(x) { idea = x; const got = tool.idea(x); for (const [k, val] of Object.entries(got)) if (val && nodes[k]) { v[k] = nodes[k].value = val; } delete v.said; say(T('Filled in from what people search today. An AI wrote it, so check the facts and change it to your own words.')); refresh(0); }
-const look = new Set(['look', 'shape', 'style', 'music', 'y', 'mode', 'pos', 'fx', 'fy', 'dark', 'motion', 'emo', 'tag', 'pace']);
+const look = new Set(['look', 'shape', 'style', 'music', 'y', 'mode', 'pos', 'fx', 'fy', 'dark', 'motion', 'emo', 'tag', 'pace', 'bar', 'cutq', 'zoomp', 'sfx']);
 const order = tool.fields, box = $('#fields'), later = order.filter(f => look.has(f.k)); for (const f of order) if (!later.includes(f)) box.append(field(f)); // "pick" reads the topic, so order matters
 if (later.length) box.append(el('h2', { text: T('Look and sound') }), el('div', { class: 'row' }, ...later.map(field)));
 if (tool.idea) ideaBox($('#trend'), useIdea, tool.idea);
@@ -110,6 +124,6 @@ $('#make').onclick = () => run([scene()]);
 if (['clip-finder', 'video-splitter'].includes(slug)) { const all = $('#all'); all.hidden = false; all.onclick = () => { if (scenes.length < 2) return say(T('There is only one clip.')); if (!pro) return $('#offer').replaceChildren((native.offer || offer)(T('The pass makes all clips in one go. Free: one clip at a time.'))), tr($('#offer')); run(scenes); }; }
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 if (!E.able()) say(T('You can look around, but this browser cannot make videos. Use a current Chrome, Edge, Firefox or Safari 26 or newer.'), 1);
-Promise.all(['800 40px "Clip Sans"', '400 40px "Clip Tall"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => build());
+Promise.all(['800 40px "Clip Sans"', '400 40px "Clip Tall"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => { redraw.forEach(r => r()); build(); });
 if (native.pro === undefined) { start('video-' + slug); tr($('#ask')); }
 if (!window.nativeApp && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/try/video/sw.js').catch(() => {});

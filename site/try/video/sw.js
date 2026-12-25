@@ -1,5 +1,5 @@
 // written by scripts/build-video-tools.mjs
-const C='video-e3282d67a522',F=['./','../kit.js','../pass.js','../t.css','/style.css','ai-worker.js','app.js','app.webmanifest','draw.js','engine.js','hub.js','i18n.js','logic.js','tools.js','trends.js','v.css','voice.js'];
+const C='video-beef24333580',F=['./','../kit.js','../pass.js','../t.css','/style.css','ai-worker.js','app.js','app.webmanifest','draw.js','engine.js','hub.js','i18n.js','logic.js','tools.js','trends.js','v.css','voice.js'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('video-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||e.request.headers.has('range'))return;e.respondWith(fetch(e.request).then(r=>{if(r.status===200&&u.pathname.startsWith('/try/')&&!u.search&&!/\.mp4$/.test(u.pathname)){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):Response.error()))))});
