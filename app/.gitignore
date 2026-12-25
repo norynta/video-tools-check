@@ -1,0 +1,8 @@
+node_modules/
+www/
+android/
+ios/
+!plugin/android/
+!plugin/ios/
+plugin/ios/Frameworks/
+build/
