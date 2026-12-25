@@ -38,6 +38,10 @@ jobs:
     timeout-minutes: 60
     defaults: { run: { working-directory: app } }
     steps:
+      # Apple only accepts builds made with Xcode 26. On macos-15 it is installed but not the default.
+      - if: inputs.mac == 'macos-15'
+        run: echo DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer >> $GITHUB_ENV
+        working-directory: /
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
