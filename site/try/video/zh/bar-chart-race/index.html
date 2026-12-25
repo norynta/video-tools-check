@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://vvrlxzbngxfxddywidoq.supabase.co https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="norynta-tracker" content="off">
+<title>長條圖競賽影片製作器：CSV 轉影片，免費 | Norynta</title>
+<meta name="description" content="貼上表格，就能做出有名字、數值、日期和資料來源的長條圖競賽影片，不用寫程式。">
+<link rel="canonical" href="https://norynta.com/try/video/zh/bar-chart-race/">
+<link rel="alternate" hreflang="x-default" href="https://norynta.com/try/video/bar-chart-race/">
+<link rel="alternate" hreflang="en" href="https://norynta.com/try/video/bar-chart-race/">
+<link rel="alternate" hreflang="es" href="https://norynta.com/try/video/es/bar-chart-race/">
+<link rel="alternate" hreflang="pt" href="https://norynta.com/try/video/pt/bar-chart-race/">
+<link rel="alternate" hreflang="fr" href="https://norynta.com/try/video/fr/bar-chart-race/">
+<link rel="alternate" hreflang="de" href="https://norynta.com/try/video/de/bar-chart-race/">
+<link rel="alternate" hreflang="it" href="https://norynta.com/try/video/it/bar-chart-race/">
+<link rel="alternate" hreflang="id" href="https://norynta.com/try/video/id/bar-chart-race/">
+<link rel="alternate" hreflang="ja" href="https://norynta.com/try/video/ja/bar-chart-race/">
+<link rel="alternate" hreflang="ko" href="https://norynta.com/try/video/ko/bar-chart-race/">
+<link rel="alternate" hreflang="hi" href="https://norynta.com/try/video/hi/bar-chart-race/">
+<link rel="alternate" hreflang="zh-Hant" href="https://norynta.com/try/video/zh/bar-chart-race/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norynta">
+<meta property="og:title" content="長條圖競賽影片製作器：CSV 轉影片，免費">
+<meta property="og:description" content="貼上表格，就能做出有名字、數值、日期和資料來源的長條圖競賽影片，不用寫程式。">
+<meta property="og:url" content="https://norynta.com/try/video/zh/bar-chart-race/">
+<meta property="og:image" content="https://norynta.com/try/video/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/try/video/app.webmanifest">
+<link rel="apple-touch-icon" href="/try/video/icon-180.png">
+<meta name="theme-color" content="#17132b">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/try/t.css">
+<link rel="stylesheet" href="/try/video/v.css">
+<script type="application/ld+json" id="app">{"@context":"https://schema.org","@type":"WebApplication","name":"長條圖競賽影片製作器：CSV 轉影片，免費","description":"貼上表格，就能做出有名字、數值、日期和資料來源的長條圖競賽影片，不用寫程式。","url":"https://norynta.com/try/video/zh/bar-chart-race/","inLanguage":"zh-Hant","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Norynta","url":"https://norynta.com/"}}</script>
+</head>
+<body data-tool="bar-chart-race"><!--email_off-->
+<header><div class="wrap"><a class="logo" href="/">Norynta</a><nav><a href="/try/video/zh/">影片工具</a><a href="/try/">免費工具</a></nav></div></header>
+<main class="wrap tool">
+<div class="hero"><h1>讓你的數字動起來</h1><p class="lead">從試算表貼上表格。隨著日期推進，長條會增長並互相超越。</p></div>
+<div id="trend" class="panel" hidden></div>
+<div id="work"><div id="fields"></div>
+<div id="stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="長條圖競賽 的預覽"></canvas><div class="bar2"><button type="button" class="btn secondary small" id="play" hidden>播放</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="在影片中的位置" hidden><span id="time"></span></div><div id="scenes" class="tabs"></div><p id="note"></p><button type="button" class="btn" id="make" disabled>製作影片</button><button type="button" class="btn secondary" id="all" hidden>製作所有短片</button><p id="msg" class="msg" role="status"></p><div id="offer"></div></div></div>
+<div id="result"></div>
+<section id="ask"></section><noscript><p class="msg err">這個工具需要 JavaScript。</p></noscript>
+<section class="guide"><h2>常見問題</h2><h3>表格要長什麼樣子？</h3><p>第一欄放名字，接著每個日期一欄，日期放在第一列。空白格會沿用上一個數值。</p><h3>我的檔案會傳到哪裡？</h3><p>哪裡都不會。影片是由你自己的瀏覽器讀取和寫入。我們只統計造訪次數和按鈕使用情形，絕不會記錄你加入的內容。</p><h2>相關影片工具</h2><p><a href="/try/video/zh/number-video/">尺寸比較</a> · <a href="/try/video/zh/top-list/">前五名排行榜</a> · <a href="/try/video/zh/quiz-video/">問答影片</a> · <a href="/try/video/zh/">全部 40 個</a></p></section>
+</main>
+<footer><div class="wrap"><p><a href="/try/video/bar-chart-race/" hreflang="en" lang="en">English</a> · <a href="/try/video/es/bar-chart-race/" hreflang="es" lang="es">Español</a> · <a href="/try/video/pt/bar-chart-race/" hreflang="pt" lang="pt">Português</a> · <a href="/try/video/fr/bar-chart-race/" hreflang="fr" lang="fr">Français</a> · <a href="/try/video/de/bar-chart-race/" hreflang="de" lang="de">Deutsch</a> · <a href="/try/video/it/bar-chart-race/" hreflang="it" lang="it">Italiano</a> · <a href="/try/video/id/bar-chart-race/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/try/video/ja/bar-chart-race/" hreflang="ja" lang="ja">日本語</a> · <a href="/try/video/ko/bar-chart-race/" hreflang="ko" lang="ko">한국어</a> · <a href="/try/video/hi/bar-chart-race/" hreflang="hi" lang="hi">हिन्दी</a> · <b>繁體中文</b></p>Norynta, Inc. · <a href="/try/video/zh/">影片工具</a> · <a href="/try/">免費工具</a> · <a href="/privacy">隱私權政策</a> · <a href="/terms">服務條款</a> · <a href="mailto:hello@norynta.com">hello@norynta.com</a></div></footer>
+<script type="module" src="/try/video/app.js"></script>
+<!--/email_off--></body>
+</html>

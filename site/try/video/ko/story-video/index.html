@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://vvrlxzbngxfxddywidoq.supabase.co https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="norynta-tracker" content="off">
+<title>얼굴 없는 영상 만들기: 대본으로 AI 음성 영상 | Norynta</title>
+<meta name="description" content="대본을 붙여 넣으면 자막, 움직이는 배경, 음악이 있는 세로 내레이션 영상을 만들어요. AI 음성은 기기에서 돌아가요.">
+<link rel="canonical" href="https://norynta.com/try/video/ko/story-video/">
+<link rel="alternate" hreflang="x-default" href="https://norynta.com/try/video/story-video/">
+<link rel="alternate" hreflang="en" href="https://norynta.com/try/video/story-video/">
+<link rel="alternate" hreflang="es" href="https://norynta.com/try/video/es/story-video/">
+<link rel="alternate" hreflang="pt" href="https://norynta.com/try/video/pt/story-video/">
+<link rel="alternate" hreflang="fr" href="https://norynta.com/try/video/fr/story-video/">
+<link rel="alternate" hreflang="de" href="https://norynta.com/try/video/de/story-video/">
+<link rel="alternate" hreflang="it" href="https://norynta.com/try/video/it/story-video/">
+<link rel="alternate" hreflang="id" href="https://norynta.com/try/video/id/story-video/">
+<link rel="alternate" hreflang="ja" href="https://norynta.com/try/video/ja/story-video/">
+<link rel="alternate" hreflang="ko" href="https://norynta.com/try/video/ko/story-video/">
+<link rel="alternate" hreflang="hi" href="https://norynta.com/try/video/hi/story-video/">
+<link rel="alternate" hreflang="zh-Hant" href="https://norynta.com/try/video/zh/story-video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norynta">
+<meta property="og:title" content="얼굴 없는 영상 만들기: 대본으로 AI 음성 영상">
+<meta property="og:description" content="대본을 붙여 넣으면 자막, 움직이는 배경, 음악이 있는 세로 내레이션 영상을 만들어요. AI 음성은 기기에서 돌아가요.">
+<meta property="og:url" content="https://norynta.com/try/video/ko/story-video/">
+<meta property="og:image" content="https://norynta.com/try/video/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/try/video/app.webmanifest">
+<link rel="apple-touch-icon" href="/try/video/icon-180.png">
+<meta name="theme-color" content="#17132b">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/try/t.css">
+<link rel="stylesheet" href="/try/video/v.css">
+<script type="application/ld+json" id="app">{"@context":"https://schema.org","@type":"WebApplication","name":"얼굴 없는 영상 만들기: 대본으로 AI 음성 영상","description":"대본을 붙여 넣으면 자막, 움직이는 배경, 음악이 있는 세로 내레이션 영상을 만들어요. AI 음성은 기기에서 돌아가요.","url":"https://norynta.com/try/video/ko/story-video/","inLanguage":"ko","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Norynta","url":"https://norynta.com/"}}</script>
+</head>
+<body data-tool="story-video"><!--email_off-->
+<header><div class="wrap"><a class="logo" href="/">Norynta</a><nav><a href="/try/video/ko/">영상 도구</a><a href="/try/">무료 도구</a></nav></div></header>
+<main class="wrap tool">
+<div class="hero"><h1>대본에서 완성 영상까지</h1><p class="lead">글을 붙여 넣으세요. 음성이 읽고, 자막이 단어를 따라가고, 아래에 음악이 깔려요. 카메라 필요 없어요.</p></div>
+<div id="trend" class="panel" hidden></div>
+<div id="work"><div id="fields"></div>
+<div id="stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="얼굴 없는 영상 미리보기"></canvas><div class="bar2"><button type="button" class="btn secondary small" id="play" hidden>재생</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 내 위치" hidden><span id="time"></span></div><div id="scenes" class="tabs"></div><p id="note"></p><button type="button" class="btn" id="make" disabled>영상 만들기</button><button type="button" class="btn secondary" id="all" hidden>클립 모두 만들기</button><p id="msg" class="msg" role="status"></p><div id="offer"></div></div></div>
+<div id="result"></div>
+<section id="ask"></section><noscript><p class="msg err">이 도구는 JavaScript가 필요해요.</p></noscript>
+<section class="guide"><h2>자주 묻는 질문</h2><h3>음성 품질은 어때요?</h3><p>자연스러워요. 음성 10개, 언어 31개. 처음 쓸 때 약 100MB를 불러오고 그다음엔 기기에 남아요. 중국어는 31개에 없어요: 직접 녹음하세요.</p><h3>이 영상으로 돈을 벌 수 있나요?</h3><p>네, 직접 만든 거라면요. YouTube는 거의 똑같은 템플릿 영상만 있는 채널에 돈을 주지 않으니 대본을 직접 쓰고 사진도 직접 넣으세요.</p><h3>음성이 AI라고 꼭 밝혀야 하나요?</h3><p>앱의 최신 규칙을 확인하세요. TikTok과 YouTube는 사실적인 AI 콘텐츠에 라벨을 요구해요.</p><h3>내 파일은 어디로 가나요?</h3><p>아무 데도 안 가요. 영상은 내 브라우저에서 읽고 써요. 방문과 버튼 사용만 세고, 올린 내용은 절대 안 봐요.</p><h2>관련 영상 도구</h2><p><a href="/try/video/ko/text-video/">큰 글씨 영상</a> · <a href="/try/video/ko/quiz-video/">퀴즈 영상</a> · <a href="/try/video/ko/auto-captions/">자동 자막</a> · <a href="/try/video/ko/">전체 40개</a></p></section>
+</main>
+<footer><div class="wrap"><p><a href="/try/video/story-video/" hreflang="en" lang="en">English</a> · <a href="/try/video/es/story-video/" hreflang="es" lang="es">Español</a> · <a href="/try/video/pt/story-video/" hreflang="pt" lang="pt">Português</a> · <a href="/try/video/fr/story-video/" hreflang="fr" lang="fr">Français</a> · <a href="/try/video/de/story-video/" hreflang="de" lang="de">Deutsch</a> · <a href="/try/video/it/story-video/" hreflang="it" lang="it">Italiano</a> · <a href="/try/video/id/story-video/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/try/video/ja/story-video/" hreflang="ja" lang="ja">日本語</a> · <b>한국어</b> · <a href="/try/video/hi/story-video/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="/try/video/zh/story-video/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></p>Norynta, Inc. · <a href="/try/video/ko/">영상 도구</a> · <a href="/try/">무료 도구</a> · <a href="/privacy">개인정보 처리방침</a> · <a href="/terms">이용약관</a> · <a href="mailto:hello@norynta.com">hello@norynta.com</a></div></footer>
+<script type="module" src="/try/video/app.js"></script>
+<!--/email_off--></body>
+</html>

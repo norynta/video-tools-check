@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://vvrlxzbngxfxddywidoq.supabase.co https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="norynta-tracker" content="off">
+<title>Untertitel-Generator für Videos, ohne Upload | Norynta</title>
+<meta name="description" content="Füge einem Video im Browser Wort-für-Wort-Untertitel hinzu. Die AI schreibt sie, du korrigierst sie, und die Datei verlässt nie dein Gerät.">
+<link rel="canonical" href="https://norynta.com/try/video/de/auto-captions/">
+<link rel="alternate" hreflang="x-default" href="https://norynta.com/try/video/auto-captions/">
+<link rel="alternate" hreflang="en" href="https://norynta.com/try/video/auto-captions/">
+<link rel="alternate" hreflang="es" href="https://norynta.com/try/video/es/auto-captions/">
+<link rel="alternate" hreflang="pt" href="https://norynta.com/try/video/pt/auto-captions/">
+<link rel="alternate" hreflang="fr" href="https://norynta.com/try/video/fr/auto-captions/">
+<link rel="alternate" hreflang="de" href="https://norynta.com/try/video/de/auto-captions/">
+<link rel="alternate" hreflang="it" href="https://norynta.com/try/video/it/auto-captions/">
+<link rel="alternate" hreflang="id" href="https://norynta.com/try/video/id/auto-captions/">
+<link rel="alternate" hreflang="ja" href="https://norynta.com/try/video/ja/auto-captions/">
+<link rel="alternate" hreflang="ko" href="https://norynta.com/try/video/ko/auto-captions/">
+<link rel="alternate" hreflang="hi" href="https://norynta.com/try/video/hi/auto-captions/">
+<link rel="alternate" hreflang="zh-Hant" href="https://norynta.com/try/video/zh/auto-captions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norynta">
+<meta property="og:title" content="Untertitel-Generator für Videos, ohne Upload">
+<meta property="og:description" content="Füge einem Video im Browser Wort-für-Wort-Untertitel hinzu. Die AI schreibt sie, du korrigierst sie, und die Datei verlässt nie dein Gerät.">
+<meta property="og:url" content="https://norynta.com/try/video/de/auto-captions/">
+<meta property="og:image" content="https://norynta.com/try/video/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/try/video/app.webmanifest">
+<link rel="apple-touch-icon" href="/try/video/icon-180.png">
+<meta name="theme-color" content="#17132b">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/try/t.css">
+<link rel="stylesheet" href="/try/video/v.css">
+<script type="application/ld+json" id="app">{"@context":"https://schema.org","@type":"WebApplication","name":"Untertitel-Generator für Videos, ohne Upload","description":"Füge einem Video im Browser Wort-für-Wort-Untertitel hinzu. Die AI schreibt sie, du korrigierst sie, und die Datei verlässt nie dein Gerät.","url":"https://norynta.com/try/video/de/auto-captions/","inLanguage":"de","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Norynta","url":"https://norynta.com/"}}</script>
+</head>
+<body data-tool="auto-captions"><!--email_off-->
+<header><div class="wrap"><a class="logo" href="/">Norynta</a><nav><a href="/try/video/de/">Video-Tools</a><a href="/try/">Kostenlose Tools</a></nav></div></header>
+<main class="wrap tool">
+<div class="hero"><h1>Untertitel, die deiner Stimme folgen</h1><p class="lead">Wähl ein Video, drück einen Button und bekomm fette Untertitel, die zu jedem Wort passen. Korrigiere alles, bevor du speicherst.</p></div>
+<div id="trend" class="panel" hidden></div>
+<div id="work"><div id="fields"></div>
+<div id="stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="Vorschau von Automatische Untertitel"></canvas><div class="bar2"><button type="button" class="btn secondary small" id="play" hidden>Abspielen</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position im Video" hidden><span id="time"></span></div><div id="scenes" class="tabs"></div><p id="note"></p><button type="button" class="btn" id="make" disabled>Video erstellen</button><button type="button" class="btn secondary" id="all" hidden>Alle Clips erstellen</button><p id="msg" class="msg" role="status"></p><div id="offer"></div></div></div>
+<div id="result"></div>
+<section id="ask"></section><noscript><p class="msg err">Dieses Tool braucht JavaScript.</p></noscript>
+<section class="guide"><h2>Fragen</h2><h3>Welche Sprachen funktionieren?</h3><p>Siebzehn, darunter Englisch, Spanisch, Portugiesisch, Hindi, Arabisch und Japanisch. Englisch ist am genauesten.</p><h3>Wie genau sind sie?</h3><p>Klare Sprache klappt gut. Namen, Musik und Geräusche führen zu Fehlern, lies die Untertitel also vor dem Posten. Die genaue Einstellung hilft.</p><h3>Wohin geht meine Datei?</h3><p>Nirgendwohin. Das Video wird von deinem eigenen Browser gelesen und geschrieben. Wir zählen Besuche und Klicks, nie das, was du hinzufügst.</p><h2>Ähnliche Video-Tools</h2><p><a href="/try/video/de/clip-finder/">Clip-Finder</a> · <a href="/try/video/de/burn-subtitles/">Untertitel einbrennen</a> · <a href="/try/video/de/subtitle-file/">Untertiteldatei-Macher</a> · <a href="/try/video/de/">Alle 40</a></p></section>
+</main>
+<footer><div class="wrap"><p><a href="/try/video/auto-captions/" hreflang="en" lang="en">English</a> · <a href="/try/video/es/auto-captions/" hreflang="es" lang="es">Español</a> · <a href="/try/video/pt/auto-captions/" hreflang="pt" lang="pt">Português</a> · <a href="/try/video/fr/auto-captions/" hreflang="fr" lang="fr">Français</a> · <b>Deutsch</b> · <a href="/try/video/it/auto-captions/" hreflang="it" lang="it">Italiano</a> · <a href="/try/video/id/auto-captions/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/try/video/ja/auto-captions/" hreflang="ja" lang="ja">日本語</a> · <a href="/try/video/ko/auto-captions/" hreflang="ko" lang="ko">한국어</a> · <a href="/try/video/hi/auto-captions/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="/try/video/zh/auto-captions/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></p>Norynta, Inc. · <a href="/try/video/de/">Video-Tools</a> · <a href="/try/">Kostenlose Tools</a> · <a href="/privacy">Datenschutz</a> · <a href="/terms">AGB</a> · <a href="mailto:hello@norynta.com">hello@norynta.com</a></div></footer>
+<script type="module" src="/try/video/app.js"></script>
+<!--/email_off--></body>
+</html>
