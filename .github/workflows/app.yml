@@ -38,12 +38,16 @@ jobs:
     timeout-minutes: 60
     defaults: { run: { working-directory: app } }
     steps:
+      # Apple only accepts builds made with Xcode 26. On macos-15 it is installed but not the default.
+      - if: inputs.mac == 'macos-15'
+        run: echo DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer >> $GITHUB_ENV
+        working-directory: /
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: bash build-ai.sh
         working-directory: .
-      - run: npm ci --no-audit --no-fund && CHECK=1 node scripts/build.mjs && BUILD=$GITHUB_RUN_NUMBER node scripts/native.mjs ios
+      - run: npm ci --no-audit --no-fund && CHECK='quiz-video post-story auto-captions vertical-video photo-slideshow photo-slideshow photo-slideshow ball-race cover-maker' node scripts/build.mjs && BUILD=$GITHUB_RUN_NUMBER node scripts/native.mjs ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
       - run: node scripts/check.mjs ios
       # The build for real iPhones, without the test code and without signing. It is signed elsewhere.

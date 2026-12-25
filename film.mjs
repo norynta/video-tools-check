@@ -7,7 +7,7 @@ for (const s of process.argv[2].split(' ')) {
   try {
     await p.goto(`${BASE}${s}/`); await p.waitForSelector('#fields label');
     for (const x of await p.$$('[data-sample]')) { await x.click(); await p.waitForTimeout(1500); }
-    if (s === 'auto-captions') { await p.setInputFiles('.pickfile input[multiple]', ['site/try/video/photo-2.webp', 'site/try/video/photo-3.webp']); await p.click('.pics.style button:nth-child(7)'); }
+    if (s === 'auto-captions') { await p.setInputFiles('.pickfile input[multiple]', ['site/try/video/tote.webp', 'site/try/video/thumbs/tier-list.webp']); await p.click('.pics.style button:nth-child(7)'); }
     if (await p.$('.job button')) { await p.click('.job button'); await p.waitForTimeout(300); await p.waitForFunction(() => !document.querySelector('.job button').disabled, null, { timeout: 240000 }); await err(); await p.waitForTimeout(500); }
     if (await p.$('.pics')) { await p.$eval('.pics', x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400); } await p.screenshot({ path: `shots/${s}-page.png` });
     await p.waitForFunction(() => !document.querySelector('#make').disabled, null, { timeout: 60000 }); await p.click('#make');

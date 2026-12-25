@@ -160,8 +160,8 @@ export function splitParts(dur, len, db) { // cut near the wished length, at the
 const h = s => { let x = 2166136261; for (const c of String(s)) x = Math.imul(x ^ c.codePointAt(0), 16777619); return x >>> 0; };
 export const rand = (seed, i = 0) => { let x = h(seed + ':' + i); x = Math.imul(x ^ (x >>> 15), 2246822507); x = Math.imul(x ^ (x >>> 13), 3266489909); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 export function quiz(text) {
-  return rowsOf(text).map((l, n) => { const [q, right, ...wrong] = cells(l); if (!q || !right || !wrong.length) throw new Error(T('Line {0} needs a question, the right answer and at least one wrong answer, with | between them.', n + 1));
-    const list = [right, ...wrong.slice(0, 3)].map((t, i) => ({ t, ok: !i, k: rand(l, i) })).sort((a, b) => a.k - b.k); return { q, list }; });
+  let last = -1; return rowsOf(text).map((l, n) => { const [q, right, ...wrong] = cells(l); if (!q || !right || !wrong.length) throw new Error(T('Line {0} needs a question, the right answer and at least one wrong answer, with | between them.', n + 1));
+    const list = [right, ...wrong.slice(0, 3)].map((t, i) => ({ t, ok: !i, k: rand(l, i) })).sort((a, b) => a.k - b.k); if (list.findIndex(x => x.ok) === last) list.push(list.shift()); last = list.findIndex(x => x.ok); return { q, list }; }); // never the same place twice in a row
 }
 export function choices(text) {
   return rowsOf(text).map((l, n) => { const [a, b, p] = cells(l); if (!a || !b) throw new Error(T('Line {0} needs two choices with | between them.', n + 1)); const v = p ? parseFloat(p) : null; if (p && !(v >= 0 && v <= 100)) throw new Error(T('Line {0}: the number must be between 0 and 100.', n + 1)); return { a, b, p: v }; });
