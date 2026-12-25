@@ -32,8 +32,9 @@ function ready() {
   store.when().approved(t => t.verify()).verified(r => r.finish()).finished(own).productUpdated(own).receiptsReady(own); store.initialize([platform]).then(own).catch(() => {});
 }
 function own() { item = store.get(PRODUCT); const has = !!store.owned(PRODUCT); if (has !== (localStorage.getItem(KEY) === '1') && (has || item)) { localStorage.setItem(KEY, has ? '1' : '0'); if (has) location.reload(); } document.dispatchEvent(new Event('item')); }
+let T = s => s; import('/try/video/i18n.js').then(m => { T = m.T; });
 function offer(text) {
-  const p = document.createElement('p'), b = document.createElement('button'), r = document.createElement('button'); p.append(text + ' ', b, ' ', r); b.type = r.type = 'button'; b.className = r.className = 'btn secondary small'; r.textContent = 'Restore';
+  const p = document.createElement('p'), b = document.createElement('button'), r = document.createElement('button'); p.append(text + ' ', b, ' ', r); b.type = r.type = 'button'; b.className = r.className = 'btn secondary small'; r.textContent = T('Restore purchase');
   const draw = () => { const o = item?.getOffer?.(), price = item?.pricing?.price; b.hidden = r.hidden = !(o && price); b.textContent = `Clipwren Pass · ${price}`; b.onclick = () => o.order(); r.onclick = () => store.restorePurchases(); }; draw(); document.addEventListener('item', draw); return p;
 }
 window.nativeApp = { pro, talk, share, save, offer }; document.addEventListener('deviceready', ready, { once: true });
