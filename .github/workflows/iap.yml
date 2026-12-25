@@ -1,0 +1,43 @@
+name: Payment library check
+on: { push: { branches: [iap-check] } }
+permissions: { contents: read }
+defaults: { run: { working-directory: app } }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci --no-audit --no-fund
+      - run: npx expo prebuild --platform android --no-install
+      - run: cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: The payment permission is in the app
+        run: $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2 dump permissions android/app/build/outputs/apk/release/app-release.apk | tee /dev/stderr | grep -q com.android.vending.BILLING
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: It starts and stays open
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          working-directory: app
+          script: adb install android/app/build/outputs/apk/release/app-release.apk && adb shell am start -W -n com.norynta.iapcheck/.MainActivity && sleep 25 && adb logcat -d | grep -E 'IAPCHECK|FATAL' ; adb shell pidof com.norynta.iapcheck
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+      - run: npx expo prebuild --platform ios --no-install && cd ios && pod install
+      - run: xcodebuild -workspace ios/IapCheck.xcworkspace -scheme IapCheck -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -quiet
+      - name: It starts and stays open
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone.*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}'); xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b >/dev/null
+          xcrun simctl install "$SIM" dd/Build/Products/Release-iphonesimulator/IapCheck.app; xcrun simctl launch "$SIM" com.norynta.iapcheck; sleep 25
+          xcrun simctl spawn "$SIM" launchctl list > list.txt; grep com.norynta.iapcheck list.txt
