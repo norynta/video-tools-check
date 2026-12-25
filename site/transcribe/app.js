@@ -61,7 +61,7 @@ $('#zip').onclick = () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); js.forEach(j => { j.saved = true; }); track('try_export');
 };
 async function go() {
-  if (running) return; running = true; stop = false; track('try_use'); $('#stop').hidden = false; $('#lang').disabled = $('#mode').disabled = true;
+  if (running) return; running = true; stop = false; track('try_use'); say('Opening…'); $('#stop').hidden = false; $('#lang').disabled = $('#mode').disabled = true;
   try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the screen may go dark */ }
   for (let j; !stop && (j = jobs.find(x => !x.over));) {
     try { j.note('Opening…'); await work(j); j.note(`Done, ${L.short(j.dur)} of sound`); done(j); } catch (e) { j.note(e.message, 1); }
