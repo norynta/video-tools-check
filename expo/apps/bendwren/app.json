@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Bendwren",
+    "slug": "bendwren",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.bendwren",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.bendwren",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#1d3557",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "bendwren",
+    "experiments": {
+      "baseUrl": "/bendwren/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

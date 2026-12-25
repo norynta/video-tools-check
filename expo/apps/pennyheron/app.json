@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Pennyheron",
+    "slug": "pennyheron",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.pennyheron",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.pennyheron",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f4c5c",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "pennyheron",
+    "experiments": {
+      "baseUrl": "/pennyheron/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Forkfinch",
+    "slug": "forkfinch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.forkfinch",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.forkfinch",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#8c2f1b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "forkfinch",
+    "experiments": {
+      "baseUrl": "/forkfinch/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

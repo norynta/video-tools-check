@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Plusheron",
+    "slug": "plusheron",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.plusheron",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.plusheron",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#1f3a8a",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "plusheron",
+    "experiments": {
+      "baseUrl": "/plusheron/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Quitwren",
+    "slug": "quitwren",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.quitwren",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.quitwren",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#0b5563",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "quitwren",
+    "experiments": {
+      "baseUrl": "/quitwren/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

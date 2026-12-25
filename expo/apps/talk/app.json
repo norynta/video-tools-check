@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Pacewren",
+    "slug": "pacewren",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.pacewren",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.pacewren",
+      "permissions": [
+        "android.permission.VIBRATE"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#22313f",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "pacewren",
+    "experiments": {
+      "baseUrl": "/pacewren/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

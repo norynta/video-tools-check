@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Streakwren",
+    "slug": "streakwren",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.streakwren",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.streakwren",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#4a2c6f",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "streakwren",
+    "experiments": {
+      "baseUrl": "/streakwren/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

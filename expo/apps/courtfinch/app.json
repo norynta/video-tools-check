@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Courtfinch",
+    "slug": "courtfinch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.norynta.courtfinch",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.norynta.courtfinch",
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#1d6b3c",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "courtfinch",
+    "experiments": {
+      "baseUrl": "/courtfinch/app"
+    },
+    "icon": "./assets/icon.png"
+  }
+}
