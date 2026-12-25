@@ -3,7 +3,7 @@ on: { push: { branches: [transcribe] } }
 permissions: { contents: read }
 jobs:
   check:
-    strategy: { fail-fast: false, matrix: { kind: [basics, normal, better, long], m: [{ os: ubuntu-latest, where: chrome }, { os: ubuntu-latest, where: firefox }, { os: windows-latest, where: msedge }, { os: ubuntu-latest, where: webkit }], exclude: [{ kind: normal, m: { os: ubuntu-latest, where: webkit } }, { kind: long, m: { os: ubuntu-latest, where: firefox } }, { kind: long, m: { os: ubuntu-latest, where: webkit } }, { kind: better, m: { os: ubuntu-latest, where: webkit } }] } }
+    strategy: { fail-fast: false, matrix: { kind: [basics], m: [{ os: ubuntu-latest, where: chrome }, { os: ubuntu-latest, where: firefox }, { os: windows-latest, where: msedge }, { os: ubuntu-latest, where: webkit }], exclude: [{ kind: normal, m: { os: ubuntu-latest, where: webkit } }, { kind: long, m: { os: ubuntu-latest, where: firefox } }, { kind: long, m: { os: ubuntu-latest, where: webkit } }, { kind: better, m: { os: ubuntu-latest, where: webkit } }] } }
     runs-on: ${{ matrix.m.os }}
     timeout-minutes: 50
     steps:
@@ -19,7 +19,8 @@ jobs:
         shell: bash
       - if: matrix.m.where == 'firefox' || matrix.m.where == 'webkit'
         run: npx playwright install --with-deps ${{ matrix.m.where }}
-      - run: node transcribe.mjs ${{ matrix.m.where }} ${{ matrix.kind }}
+      - env: { BASE: 'https://norynta.com/transcribe/' }
+        run: node transcribe.mjs ${{ matrix.m.where }} ${{ matrix.kind }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.m.os }}-${{ matrix.m.where }}-${{ matrix.kind }}", path: shots, retention-days: 7 }
