@@ -3,7 +3,7 @@ on: { push: { branches: [transcribe] } }
 permissions: { contents: read }
 jobs:
   real:
-    strategy: { fail-fast: false, matrix: { include: [{ w: safari, m: normal, t: 1 }, { w: safari, m: normal, t: 2 }, { w: safari, m: better, t: 1 }, { w: ios, m: normal, t: 1 }, { w: chrome, m: best, t: 0 }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ w: ios, m: normal, t: 1 }] } }
     runs-on: macos-26
     timeout-minutes: 40
     steps:
