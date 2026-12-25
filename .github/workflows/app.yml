@@ -46,9 +46,16 @@ jobs:
       - run: npm ci --no-audit --no-fund && CHECK=1 node scripts/build.mjs && BUILD=$GITHUB_RUN_NUMBER node scripts/native.mjs ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
       - run: node scripts/check.mjs ios
-      # The build for real iPhones, without signing.
+      # The build for real iPhones, without the test code and without signing. It is signed elsewhere.
+      - if: success() || failure()
+        run: rm -rf ios www && node scripts/build.mjs && BUILD=$GITHUB_RUN_NUMBER node scripts/native.mjs ios
       - if: success() || failure()
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - if: success() || failure()
+        run: test ! -e www/check.js && mkdir -p out/Payload && cp -R build/Build/Products/Release-iphoneos/App.app out/Payload/ && cd out && zip -qry unsigned.ipa Payload && ls -l unsigned.ipa
+      - if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with: { name: clipwren-ios, path: app/out/unsigned.ipa, retention-days: 14 }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: ios-shots, path: app/shots, retention-days: 7 }
