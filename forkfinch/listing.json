@@ -1,0 +1,15 @@
+{
+  "name": "Forkfinch: Calorie Diary",
+  "subtitle": "Type a meal, see the calories",
+  "short": "Type what you ate. See calories, protein, carbs and fat. No meal limit.",
+  "keywords": "counter,food,diary,protein,carbs,macro,nutrition,meal,log,diet,offline,tracker,eat,usda",
+  "description": "Type \"2 eggs, toast and coffee\". Forkfinch finds each food, works out the amount and adds up calories, protein, carbs and fat.\n\nWHAT IT DOES\n• Understands amounts: \"150 g rice\", \"a cup of milk\", \"half an avocado\"\n• The same words give the same calories, because the numbers come from a fixed table and not from an AI guess\n• With no amount, it uses a usual serving and says so. Tap the food to change it.\n• Remembers your choice, such as oat milk for \"milk\"\n• Daily amount, week view and backup\n\nWHERE THE NUMBERS COME FROM\nThe U.S. Department of Agriculture's FoodData Central (FNDDS 2021-2023): 5,280 everyday foods and drinks. They are averages, so treat totals as estimates. Most branded products are missing. For those, type the calories from the label.\n\nThis is a diary, not medical advice. If you have an eating disorder, are pregnant or have a health condition, talk to a doctor first. Forkfinch is not connected to the USDA.\n\nYOUR DATA\nNo account, no ads and no tracking. What you enter is saved on your phone, not on our servers. If you delete the app, it is deleted too, so make a backup now and then.",
+  "category": {
+    "play": "Health & Fitness",
+    "apple": "Health & Fitness"
+  },
+  "privacyUrl": "https://norynta.com/phone-apps/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared."
+}

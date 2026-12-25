@@ -1,0 +1,15 @@
+{
+  "name": "Repheron: Strength Log",
+  "subtitle": "What to lift next, and why",
+  "short": "A plan for your equipment, a set log, and the next weight with the reason.",
+  "keywords": "workout,gym,weight,training,sets,reps,dumbbell,barbell,planner,progress,lifting,bodyweight",
+  "description": "Choose what equipment you have and how often you train. Repheron makes a plan, logs your sets, and tells you when to add weight.\n\nWHAT IT DOES\n• A plan for a gym, dumbbells or nothing at all, for 1 to 5 workouts a week\n• The next weight, with the reason, such as \"You did 10 or more in every set. Go up 2.5 kg.\"\n• Swap any exercise for one that trains the same movement\n• Rest clock and progress of your best sets\n• Kilograms or pounds, and a backup you can copy\n\nHOW IT CHOOSES THE NEXT WEIGHT\nFirst you do more repeats at the same weight. When every set reaches the top of the range, the weight goes up one small step. If you miss the range twice in a row, you go back to your last lighter weight.\n\nIt is a training log, not medical advice, and it cannot see your form. If you are pregnant, injured or have a heart condition, ask a doctor first. If something hurts, stop.\n\nYOUR DATA\nNo account, no ads and no tracking. What you enter is saved on your phone, not on our servers. If you delete the app, it is deleted too, so make a backup now and then.",
+  "category": {
+    "play": "Health & Fitness",
+    "apple": "Health & Fitness"
+  },
+  "privacyUrl": "https://norynta.com/phone-apps/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Dinner Drawer: Recipe Keeper",
+  "subtitle": "Save recipes, scale and shop",
+  "short": "Save any recipe, change servings and build one shopping list. No account.",
+  "keywords": "cookbook,organizer,grocery,shopping list,servings,scale,meal,cooking,notes,offline,save,import",
+  "description": "Keep every recipe you like in one place.\n\nPaste a link from a cooking site, or the text of a recipe, a caption or a message. Dinner Drawer sorts it into ingredients and steps. Check it, then save it.\n\nCHANGE THE SERVINGS\nCooking for two or for ten? Change the number and the amounts change with it.\n\nONE SHOPPING LIST\nPick several recipes and get one list. The same items are added together.\n\nCOOK STEP BY STEP\nTick off ingredients and steps as you go.\n\nYOUR RECIPES ARE YOURS\nNo account. Your recipes are saved on your phone, not on our servers. Export them all whenever you want.\n\nGOOD TO KNOW\nMany cooking sites work with a link, but not all. If one does not, paste the text instead. Links to videos do not work yet, so paste the caption. If you delete the app, your recipes are deleted too, so export a copy first.",
+  "category": { "play": "Food & Drink", "apple": "Food & Drink" },
+  "privacyUrl": "https://norynta.com/recipes/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared by us. When someone pastes a link, the phone opens that website directly, as a browser would."
+}

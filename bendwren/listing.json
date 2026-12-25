@@ -1,0 +1,15 @@
+{
+  "name": "Bendwren: Conduit Bending",
+  "subtitle": "Offsets, saddles and 90s",
+  "short": "Type your measurements and see where to put every mark on the conduit.",
+  "keywords": "electrician,emt,offset,saddle,stub up,bender,pipe,calculator,rolling,shrink,multiplier,tradesman",
+  "description": "Type the height and the distance the way you read them off the tape, such as 5 1/2. Bendwren shows each mark from the end of the conduit and draws the bend to scale.\n\nWHICH BENDS\n• Offset and rolling offset at 10, 22.5, 30, 45 or 60 degrees\n• 3-bend saddle over a pipe, 4-bend saddle over a box or beam\n• 90 degree stub-up with the deduct for your bender\n• Back-to-back 90s\n• Side-by-side offsets that keep the same gap in a rack\n\nIT DOES THE REST\nIt adds the shrink, adds up the degrees, and tells you when a bend would not fit before the end of the conduit. Save bends by name. Works in inches and millimeters, and without internet.\n\nHOW EXACT IS IT?\nOffsets use the exact sine and tangent, rounded to 1/16 inch or 1 mm. The deduct depends on your bender, so use the number stamped on it, and check one bend on scrap first.\n\nYOUR DATA\nNo account, no ads and no tracking. What you enter is saved on your phone, not on our servers. If you delete the app, it is deleted too.",
+  "category": {
+    "play": "Tools",
+    "apple": "Utilities"
+  },
+  "privacyUrl": "https://norynta.com/phone-apps/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Pennyheron: Spending Tracker",
+  "subtitle": "Type one line, done",
+  "short": "Type \"coffee 4.50\" and it is saved. Budget, months and CSV. No bank login.",
+  "keywords": "expense,budget,money,spend,log,csv,finance,monthly,cash,category,offline,diary,simple",
+  "description": "Type \"coffee 4.50\" or \"lunch 12 yesterday\". Pennyheron reads the amount and the day, and picks the category.\n\nWHAT IT DOES\n• Reads plain lines: \"rent 900 1 dec\", \"taxi 14,20 on monday\", \"+500 bonus\". Add several at once.\n• Follows your choice. Change a category once, and the next entry with the same note gets it too.\n• Shows the month and the year, and whether you are ahead of this time last month.\n• One monthly budget, and what is left of it.\n• Send everything as a CSV file, and bring a file back in.\n\nWHAT IT DOES NOT DO\nIt does not connect to your bank, repeat bills by itself or convert between currencies. It understands English words.\n\nYOUR DATA\nNo account, no ads and no tracking. What you enter is saved on your phone, not on our servers. If you delete the app, it is deleted too, so send yourself the file now and then.",
+  "category": {
+    "play": "Finance",
+    "apple": "Finance"
+  },
+  "privacyUrl": "https://norynta.com/phone-apps/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Courtfinch: Tournament Maker",
+  "subtitle": "Knockouts, leagues and tables",
+  "short": "Paste your list of names and run a knockout or a league from your phone.",
+  "keywords": "bracket,league,knockout,scores,table,fixtures,round robin,darts,tennis,football,teams,draw",
+  "description": "Paste your list of names, choose knockout or league, and tap a game to enter the score. Courtfinch works out who plays next.\n\nWHAT IT DOES\n• Knockouts for up to 64 teams. Any number works. If it is not 4, 8, 16, 32 or 64, the first names on your list skip round 1.\n• Leagues for up to 24 teams. Everyone plays everyone, once or twice, and the table updates by itself.\n• From league to knockout: start one with the top 2, 4, 8 or 16.\n• Share the games, scores and table as text.\n\nHOW ARE TIES SETTLED?\nA win is 3 points and a draw is 1. Equal teams are split by score difference, then by score made, then by the games between them.\n\nYOUR DATA\nNo account, no ads and no tracking. What you enter is saved on your phone, not on our servers. If you delete the app, it is deleted too.",
+  "category": {
+    "play": "Sports",
+    "apple": "Sports"
+  },
+  "privacyUrl": "https://norynta.com/phone-apps/privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, no in-app purchases, no ads",
+  "privacyAnswers": "No data collected or shared."
+}
