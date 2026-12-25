@@ -7,7 +7,7 @@ let open, run, shot, close = async () => {}, again = async () => {}, about = '';
 if (/^(safari|ios)$/.test(where)) {
   const { Builder, Capabilities } = await import('selenium-webdriver'); const c = new Capabilities(); c.set('browserName', 'safari');
   if (where === 'ios') { c.set('platformName', 'ios'); c.set('safari:useSimulator', true); c.set('safari:deviceType', 'iPhone'); }
-  const d = await new Builder().withCapabilities(c).build(); await d.manage().setTimeouts({ script: 240000, pageLoad: 90000 }); const k = await d.getCapabilities(); about = `${k.get('browserName')} ${k.get('browserVersion')} ${k.get('platformName') || ''} ${k.get('safari:platformVersion') || ''} ${k.get('safari:deviceName') || ''}`;
+  let d; for (let i = 0; !d; i++) try { d = await new Builder().withCapabilities(c).build(); } catch (e) { if (i > 4) throw e; console.log('Safari did not start, once more'); await new Promise(r => setTimeout(r, 5000)); } await d.manage().setTimeouts({ script: 240000, pageLoad: 90000 }); const k = await d.getCapabilities(); about = `${k.get('browserName')} ${k.get('browserVersion')} ${k.get('platformName') || ''} ${k.get('safari:platformVersion') || ''} ${k.get('safari:deviceName') || ''}`;
   open = u => d.get(u); run = s => d.executeAsyncScript(inPage, s); shot = async f => writeFileSync(f, Buffer.from(await d.takeScreenshot(), 'base64')); close = () => d.quit();
 } else {
   const pw = await import('playwright'); let page, b;
