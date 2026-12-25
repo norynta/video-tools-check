@@ -1,0 +1,30 @@
+{
+ "identifier": "lampheron",
+ "nonRenewingSubscriptions": [],
+ "products": [
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "1002",
+   "localizations": [
+    {
+     "description": "Three more coasts: Whistling Reef, Long Mist Bay and The Quiet Cape",
+     "displayName": "Full version",
+     "locale": "en_US"
+    }
+   ],
+   "productID": "lampheron_full",
+   "referenceName": "Full version",
+   "type": "NonConsumable"
+  }
+ ],
+ "settings": {
+  "_locale": "en_US",
+  "_storefront": "USA"
+ },
+ "subscriptionGroups": [],
+ "version": {
+  "major": 3,
+  "minor": 0
+ }
+}

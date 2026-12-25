@@ -1,0 +1,30 @@
+{
+ "identifier": "burrowfinch",
+ "nonRenewingSubscriptions": [],
+ "products": [
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "1001",
+   "localizations": [
+    {
+     "description": "Levels 41 to 300",
+     "displayName": "Full version",
+     "locale": "en_US"
+    }
+   ],
+   "productID": "burrowfinch_full",
+   "referenceName": "Full version",
+   "type": "NonConsumable"
+  }
+ ],
+ "settings": {
+  "_locale": "en_US",
+  "_storefront": "USA"
+ },
+ "subscriptionGroups": [],
+ "version": {
+  "major": 3,
+  "minor": 0
+ }
+}

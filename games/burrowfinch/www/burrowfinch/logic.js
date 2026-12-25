@@ -1,0 +1,10 @@
+import { near4 } from './search.js';                                                   import { pick, shuffle } from './rand.js';
+export const W = 6, N = 36;                                                                                 
+                                                                                                                                                                   
+/** A beetle takes its strength minus your shields from your hearts, once. You need at least one heart left. The door opens when every beetle is beaten. */
+export const Q              = {
+  make: (r, v) => { const p = shuffle(Array.from({ length: N }, (_, i) => i), r), bugs = Math.min(5, 2 + Math.floor(v / 40)), extra = v < 80 ? 1 : 2; const things          = [...Array.from({ length: bugs }, (_, k) => ({ at: p[2 + k] , kind: 'bug'         , n: 2 + pick(r, 4) })), ...Array.from({ length: extra }, (_, k) => ({ at: p[8 + k] , kind: 'shield'         , n: 1 })), ...Array.from({ length: extra }, (_, k) => ({ at: p[11 + k] , kind: 'berry'         , n: 2 + pick(r, 2) }))]; return { from: p[0] , door: p[1] , things, walls: p.slice(14, 22 + Math.min(4, Math.floor(v / 50))), hp: 5 }; },
+  first: l => ({ at: l.from, hp: l.hp, arm: 0, got: 0 }),
+  moves: (l, s) => near4(s.at, W, N).filter(i => !l.walls.includes(i)).flatMap(i => { const k = l.things.findIndex(t => t.at === i), t = l.things[k]; if (!t || s.got >> k & 1) return [[i, { ...s, at: i }]               ]; const got = s.got | 1 << k; if (t.kind === 'shield') return [[i, { ...s, at: i, arm: s.arm + 1, got }]               ]; if (t.kind === 'berry') return [[i, { ...s, at: i, hp: Math.min(l.hp, s.hp + t.n), got }]               ]; const hp = s.hp - Math.max(0, t.n - s.arm); return hp > 0 ? [[i, { ...s, at: i, hp, got }]               ] : []; }),
+  won: (l, s) => s.at === l.door && l.things.every((t, k) => t.kind !== 'bug' || s.got >> k & 1), key: s => `${s.at},${s.hp},${s.arm},${s.got}`, range: v => [Math.min(17, 7 + Math.floor(v / 20)), Math.min(32, 13 + Math.floor(v / 12))],
+};

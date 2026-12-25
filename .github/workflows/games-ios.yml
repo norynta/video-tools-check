@@ -1,0 +1,16 @@
+name: Games iPhone
+on: { push: { branches: [games] }, workflow_dispatch: }
+permissions: { contents: read }
+concurrency: { group: games-ios, cancel-in-progress: true }
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env: { BUILD: '${{ github.run_number }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: bash build.sh $(cat batch.txt)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: games-ios, path: out, retention-days: 14 }
