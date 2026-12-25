@@ -1,0 +1,21 @@
+{
+  "name": "Burrowfinch: Tiny RPG Puzzle",
+  "short": "A mole knight, five hearts and a burrow of beetles. No luck, no ads, no waiting.",
+  "description": "A role-playing game cut down to its best part: deciding what to do first.\n\nYou are a small mole knight with five hearts. Beetles block the burrow, and each one costs you as many hearts as its number says. Find shields to make every fight cheaper. Save the berries until you need them.\n\nPLAN EVERY FIGHT\nYou see every number before you start. Nothing is random, so a good plan always works.\n\nNO DEAD ENDS\nThe game solves every level before you see it, so all 300 can be finished. Undo is free and has no limit. Hint shows the next move or tells you to go back.\n\nNO HURRY\nThere is no timer and there are no lives. Nothing moves until you do.\n\nFREE TO START, PAY ONCE\nThe first 40 levels are free. One payment opens levels 41 to 300. No subscription, no coins, nothing to buy twice.\n\nGOOD TO KNOW\nWorks without a connection. No ads and no account. Your progress is saved on your phone.",
+  "category": {
+    "play": "Puzzle",
+    "apple": "Games"
+  },
+  "privacyUrl": "https://norynta.com/apps/games-privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, one in-app purchase, no ads",
+  "privacyAnswers": "We receive no data. Google Play handles the payment; purchase history is declared as optional, for app functionality.",
+  "purchase": {
+    "id": "burrowfinch_full",
+    "name": "Full version",
+    "usd": 4.99,
+    "description": "Levels 41 to 300"
+  },
+  "subtitle": "Five hearts, many beetles",
+  "keywords": "role,playing,luck,mole,knight,burrow,full,choose,order,down,best,part,deciding,grinding,waiting,calm"
+}

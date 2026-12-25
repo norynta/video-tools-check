@@ -1,0 +1,21 @@
+{
+  "name": "Foxheron: Outsmart the Fox",
+  "short": "A goose, some eggs and a fast fox. 300 calm tactics levels. No ads, no timer.",
+  "description": "The fox is faster than you. It is not cleverer.\n\nYou are a goose with eggs to bring home to the pond. After each of your steps the fox takes two toward you. But it always follows the same simple rules, and you can use them.\n\nTHINK LIKE A GOOSE\nHide behind trees. Lead the fox into the mud and use the time it is stuck. The same moves always give the same result, so there is no luck.\n\nNO DEAD ENDS\nThe game solves every level before you see it, so all 300 can be finished. Undo is free and has no limit. Hint shows the next move or tells you to go back.\n\nNO HURRY\nThere is no timer and there are no lives. Nothing moves until you do.\n\nFREE TO START, PAY ONCE\nThe first 40 levels are free. One payment opens levels 41 to 300. No subscription, no coins, nothing to buy twice.\n\nGOOD TO KNOW\nWorks without a connection. No ads and no account. Your progress is saved on your phone.",
+  "category": {
+    "play": "Puzzle",
+    "apple": "Games"
+  },
+  "privacyUrl": "https://norynta.com/apps/games-privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, one in-app purchase, no ads",
+  "privacyAnswers": "We receive no data. Google Play handles the payment; purchase history is declared as optional, for app functionality.",
+  "purchase": {
+    "id": "foxheron_full",
+    "name": "Full version",
+    "usd": 4.99,
+    "description": "Levels 41 to 300"
+  },
+  "subtitle": "A fox that follows rules",
+  "keywords": "fixed,goose,eggs,faster,clever,tactics,simple,learn,trees,walk,home,logic,brain,offline,relaxing"
+}

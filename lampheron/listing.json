@@ -1,0 +1,21 @@
+{
+  "name": "Lampheron: Idle Lighthouses",
+  "short": "Relight a dark coast, lamp by lamp. A calm idle game without ads.",
+  "description": "The coast is dark. Bring back the light, one lamp at a time.\n\nLamps make glow. Spend it to improve them and to light the next one along the shore. Place the keeper well: they double the lamp they stand at and the lamps on both sides.\n\nFIVE COASTS\nLight all eight lamps of a coast, then sail to the next. Gull Shore and Amber Sound are free.\n\nIT WAITS FOR YOU\nYour lamps keep burning while the game is closed, for up to 12 hours. There is nothing to pay to go faster.\n\nFREE TO START, PAY ONCE\nThe first two coasts are free. One payment opens the other three. No subscription, no coins, nothing to buy twice.\n\nGOOD TO KNOW\nWorks without a connection. No ads and no account. Your progress is saved on your phone.",
+  "category": {
+    "play": "Simulation",
+    "apple": "Games"
+  },
+  "privacyUrl": "https://norynta.com/apps/games-privacy/",
+  "supportEmail": "hello@norynta.com",
+  "price": "Free, one in-app purchase, no ads",
+  "privacyAnswers": "We receive no data. Google Play handles the payment; purchase history is declared as optional, for app functionality.",
+  "purchase": {
+    "id": "lampheron_full",
+    "name": "Full version",
+    "usd": 4.99,
+    "description": "All five coasts"
+  },
+  "subtitle": "Relight a dark coast",
+  "keywords": "relighting,lamp,lamps,burn,away,paid,speed,account,calm,light,eight,place,keeper,well,ships,come"
+}
