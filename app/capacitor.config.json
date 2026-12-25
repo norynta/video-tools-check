@@ -1,1 +1,1 @@
-{ "appId": "com.norynta.clipwren", "appName": "Clipwren", "webDir": "www", "backgroundColor": "#17132b", "ios": { "contentInset": "always" }, "loggingBehavior": "debug" }
+{ "appId": "com.norynta.clipwren", "appName": "Clipwren", "webDir": "www", "backgroundColor": "#17132b", "ios": { "contentInset": "never" }, "loggingBehavior": "debug" }
