@@ -1,0 +1,11 @@
+name: Probe
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  safari:
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel, macos-15] } }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-audit --no-fund && sudo safaridriver --enable && system_profiler SPDisplaysDataType | head -20; node probe.mjs
