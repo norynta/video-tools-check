@@ -11,7 +11,8 @@ const finish = (p, ms) => p.waitForFunction(() => /ready\.|could be transcribed/
 const text = async (p, i = 0) => { const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.job').nth(i).getByRole('button', { name: 'TXT' }).click()]); return readFileSync(await d.path(), 'utf8'); };
 const ref = readFileSync('audio/ref.txt', 'utf8'), secs = +readFileSync('audio/secs.txt', 'utf8');
 const started = p => p.waitForFunction(() => !/ready\.|could be/.test(document.querySelector('#msg').textContent));
-if (kind === 'normal' || kind === 'better') {
+if (where === 'webkit') { const p = await page(false, 390); check(/does not work in Safari/.test(await p.locator('#msg').innerText()) && !(await p.locator('#drop').isVisible()) && !(await p.locator('#shop').isVisible()), 'Safari: a clear message, no file button and nothing for sale'); await p.screenshot({ path: 'shots/webkit.png' });
+} else if (kind === 'normal' || kind === 'better') {
   const p = await page(false); if (kind === 'better') await p.check('#better'); await p.setInputFiles('#file', 'audio/warm.mp3'); await finish(p, 900000); check(await p.locator('.job details').count() === 1, 'first file, model loaded: ' + await p.locator('.job').innerText());
   const t = Date.now(); await p.setInputFiles('#file', 'audio/speech.mp3'); await started(p); await finish(p, 2400000); const took = (Date.now() - t) / 1000, h = await text(p), e = wer(ref, h);
   out(`**${kind}: ${(e * 100).toFixed(1)}% of words wrong, ${(secs / took).toFixed(1)} times faster than playing** (${secs.toFixed(0)} s in ${took.toFixed(0)} s)`); check(e < 0.2, 'text matches the reference'); console.log(h.slice(0, 600)); await p.screenshot({ path: `shots/${where}-done.png` });

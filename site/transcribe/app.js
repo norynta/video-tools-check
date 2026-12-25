@@ -82,6 +82,9 @@ const pick = $('#file'), drop = $('#drop'); pick.multiple = open; pick.onchange 
 for (const t of ['dragover', 'dragleave', 'drop']) drop.addEventListener(t, e => { e.preventDefault(); drop.classList.toggle('over', t === 'dragover'); if (t === 'drop') add(e.dataTransfer.files); });
 addEventListener('beforeunload', e => { if (running || ready().some(j => !j.saved)) e.preventDefault(); });
 $('#limit').textContent = open ? `Full version: up to ${L.FULL.files} files at once, ${L.FULL.minutes / 60} hours each.` : `Free: one file at a time, up to ${L.FREE.minutes} minutes each, as many as you like.`;
-if (active() && !full('transcribe')) $('#shop').hidden = true;
+// The listener crashes in Safari's engine, which every iPhone browser uses too. Do not take files or money there. A buyer's own link still opens.
+const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
+if (safari) { $('#drop').hidden = $('.set').hidden = true; say('This tool does not work in Safari or on an iPhone or iPad yet. Open this page in Chrome, Edge or Firefox on a computer.', 1); }
+if (active() && !full('transcribe') || safari && !new URLSearchParams(location.search).has('ref')) $('#shop').hidden = true;
 else shop({ slug: 'transcribe', price: 19, box: $('#shop'), track, lines: ['Up to 100 files in one go', 'Recordings of up to 3 hours each', 'All transcripts in one ZIP: TXT, SRT and VTT', 'No monthly limit on minutes, because your own computer does the work'] });
 track('pageview');
