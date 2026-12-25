@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://vvrlxzbngxfxddywidoq.supabase.co https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="norynta-tracker" content="off">
+<title>AI Clip Maker: trasforma video lunghi in Shorts | Norynta</title>
+<meta name="description" content="Trova i momenti migliori in un video lungo e li trasforma in Shorts verticali con sottotitoli. Funziona nel browser senza caricamento.">
+<link rel="canonical" href="https://norynta.com/try/video/it/clip-finder/">
+<link rel="alternate" hreflang="x-default" href="https://norynta.com/try/video/clip-finder/">
+<link rel="alternate" hreflang="en" href="https://norynta.com/try/video/clip-finder/">
+<link rel="alternate" hreflang="es" href="https://norynta.com/try/video/es/clip-finder/">
+<link rel="alternate" hreflang="pt" href="https://norynta.com/try/video/pt/clip-finder/">
+<link rel="alternate" hreflang="fr" href="https://norynta.com/try/video/fr/clip-finder/">
+<link rel="alternate" hreflang="de" href="https://norynta.com/try/video/de/clip-finder/">
+<link rel="alternate" hreflang="it" href="https://norynta.com/try/video/it/clip-finder/">
+<link rel="alternate" hreflang="id" href="https://norynta.com/try/video/id/clip-finder/">
+<link rel="alternate" hreflang="ja" href="https://norynta.com/try/video/ja/clip-finder/">
+<link rel="alternate" hreflang="ko" href="https://norynta.com/try/video/ko/clip-finder/">
+<link rel="alternate" hreflang="hi" href="https://norynta.com/try/video/hi/clip-finder/">
+<link rel="alternate" hreflang="zh-Hant" href="https://norynta.com/try/video/zh/clip-finder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norynta">
+<meta property="og:title" content="AI Clip Maker: trasforma video lunghi in Shorts">
+<meta property="og:description" content="Trova i momenti migliori in un video lungo e li trasforma in Shorts verticali con sottotitoli. Funziona nel browser senza caricamento.">
+<meta property="og:url" content="https://norynta.com/try/video/it/clip-finder/">
+<meta property="og:image" content="https://norynta.com/try/video/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/try/video/app.webmanifest">
+<link rel="apple-touch-icon" href="/try/video/icon-180.png">
+<meta name="theme-color" content="#17132b">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/try/t.css">
+<link rel="stylesheet" href="/try/video/v.css">
+<script type="application/ld+json" id="app">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Clip Maker: trasforma video lunghi in Shorts","description":"Trova i momenti migliori in un video lungo e li trasforma in Shorts verticali con sottotitoli. Funziona nel browser senza caricamento.","url":"https://norynta.com/try/video/it/clip-finder/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Norynta","url":"https://norynta.com/"}}</script>
+</head>
+<body data-tool="clip-finder"><!--email_off-->
+<header><div class="wrap"><a class="logo" href="/">Norynta</a><nav><a href="/try/video/it/">Strumenti video</a><a href="/try/">Strumenti gratuiti</a></nav></div></header>
+<main class="wrap tool">
+<div class="hero"><h1>Trasforma un video lungo in più Shorts</h1><p class="lead">Ascolta il tuo podcast, stream o lezione, sceglie fino a sei momenti e trasforma ognuno in un video verticale con sottotitoli.</p></div>
+<div id="trend" class="panel" hidden></div>
+<div id="work"><div id="fields"></div>
+<div id="stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="Anteprima di Trova clip"></canvas><div class="bar2"><button type="button" class="btn secondary small" id="play" hidden>Riproduci</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posizione nel video" hidden><span id="time"></span></div><div id="scenes" class="tabs"></div><p id="note"></p><button type="button" class="btn" id="make" disabled>Crea il video</button><button type="button" class="btn secondary" id="all" hidden>Crea tutte le clip</button><p id="msg" class="msg" role="status"></p><div id="offer"></div></div></div>
+<div id="result"></div>
+<section id="ask"></section><noscript><p class="msg err">Questo strumento richiede JavaScript.</p></noscript>
+<section class="guide"><h2>Domande</h2><h3>Come sceglie?</h3><p>Cerca domande, numeri, parole forti, prime righe brevi, parlato veloce e voce più alta, ed evita di partire a metà di un ragionamento. Ti dice il motivo di ogni scelta.</p><h3>Il punteggio è una previsione di visualizzazioni?</h3><p>No. Nessuno può promettere visualizzazioni. Mostra solo quali momenti hanno le cose che accomunano le buone aperture.</p><h3>Quanto può essere lungo il video?</h3><p>La versione gratuita ascolta i primi 3 minuti. Il pass copre fino a un'ora.</p><h3>Dove finisce il mio file?</h3><p>Da nessuna parte. Il video viene letto e scritto dal tuo browser. Contiamo le visite e l'uso dei pulsanti, mai quello che aggiungi.</p><h2>Strumenti video correlati</h2><p><a href="/try/video/it/auto-captions/">Sottotitoli automatici</a> · <a href="/try/video/it/video-splitter/">Parte 1, parte 2</a> · <a href="/try/video/it/hook-text/">Crea prima riga</a> · <a href="/try/video/it/">Tutti e 40</a></p></section>
+</main>
+<footer><div class="wrap"><p><a href="/try/video/clip-finder/" hreflang="en" lang="en">English</a> · <a href="/try/video/es/clip-finder/" hreflang="es" lang="es">Español</a> · <a href="/try/video/pt/clip-finder/" hreflang="pt" lang="pt">Português</a> · <a href="/try/video/fr/clip-finder/" hreflang="fr" lang="fr">Français</a> · <a href="/try/video/de/clip-finder/" hreflang="de" lang="de">Deutsch</a> · <b>Italiano</b> · <a href="/try/video/id/clip-finder/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/try/video/ja/clip-finder/" hreflang="ja" lang="ja">日本語</a> · <a href="/try/video/ko/clip-finder/" hreflang="ko" lang="ko">한국어</a> · <a href="/try/video/hi/clip-finder/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="/try/video/zh/clip-finder/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></p>Norynta, Inc. · <a href="/try/video/it/">Strumenti video</a> · <a href="/try/">Strumenti gratuiti</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Termini</a> · <a href="mailto:hello@norynta.com">hello@norynta.com</a></div></footer>
+<script type="module" src="/try/video/app.js"></script>
+<!--/email_off--></body>
+</html>
