@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 static Ort::Env &theEnv() { static Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "phone"); return env; }
-static void fill(NSError **error, const char *what) { if (error) *error = [NSError errorWithDomain:@"OrtModel" code:1 userInfo:@{NSLocalizedDescriptionKey : [NSString stringWithUTF8String:what] ?: @"The model failed."}]; }
-@implementation OrtModel { std::unique_ptr<Ort::Session> _session; std::vector<std::string> _outs; }
+static void fill(NSError **error, const char *what) { if (error) *error = [NSError errorWithDomain:@"PhoneModel" code:1 userInfo:@{NSLocalizedDescriptionKey : [NSString stringWithUTF8String:what] ?: @"The model failed."}]; }
+@implementation PhoneModel { std::unique_ptr<Ort::Session> _session; std::vector<std::string> _outs; }
 - (nullable instancetype)initWithPath:(NSString *)path error:(NSError **)error {
   if (!(self = [super init])) return nil;
   try {

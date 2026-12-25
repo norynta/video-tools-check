@@ -9,7 +9,7 @@ public class PhonePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "PhonePlugin"
     public let jsName = "Phone"
     public let pluginMethods: [CAPPluginMethod] = ["open", "run", "text", "saveMedia"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
-    private var models: [String: OrtModel] = [:]
+    private var models: [String: PhoneModel] = [:]
     private let work = DispatchQueue(label: "phone.models", qos: .userInitiated)
 
     // Files stay in Application Support and are left out of the iCloud backup, because they can be loaded again.
@@ -28,7 +28,7 @@ public class PhonePlugin: CAPPlugin, CAPBridgedPlugin {
     }
     @objc func open(_ call: CAPPluginCall) {
         guard let link = call.getString("url") else { return call.reject("url is missing") }
-        Task { do { let file = try await fetch(link); work.async { do { if self.models[link] == nil { self.models[link] = try OrtModel(path: file.path) }; call.resolve(["id": link]) } catch { try? FileManager.default.removeItem(at: file); call.reject(error.localizedDescription) } } } catch { call.reject("fetch " + error.localizedDescription) } }
+        Task { do { let file = try await fetch(link); work.async { do { if self.models[link] == nil { self.models[link] = try PhoneModel(path: file.path) }; call.resolve(["id": link]) } catch { try? FileManager.default.removeItem(at: file); call.reject(error.localizedDescription) } } } catch { call.reject("fetch " + error.localizedDescription) } }
     }
     @objc func text(_ call: CAPPluginCall) {
         guard let link = call.getString("url") else { return call.reject("url is missing") }
