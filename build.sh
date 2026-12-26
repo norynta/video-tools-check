@@ -6,5 +6,7 @@ one() { local s=$1 o=$root/out/$1 dd=$root/dd; mkdir -p "$o"; cd "$root/games/$s
   [ -n "${NOTEST:-}" ] || xcodebuild test -project Game.xcodeproj -scheme Game -destination "id=$SIM" -derivedDataPath "$dd" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- > "$o/test.log" 2>&1 || { grep -E "error|XCT|failed" "$o/test.log" | head -20; echo "FAIL $s: test"; return 1; }
   if [ -z "${NOTEST:-}" ]; then xcrun simctl launch "$SIM" "com.norynta.$s" >/dev/null; sleep 6; xcrun simctl io "$SIM" screenshot "$o/screen.png" 2>/dev/null; xcrun simctl terminate "$SIM" "com.norynta.$s"; fi
   xcodebuild build -project Game.xcodeproj -scheme Game -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$dd" -quiet || return 1
+  # iPhone only: with iPad in this list Apple refuses the upload (90474), hours later and without a message.
+  [ "$(plutil -extract UIDeviceFamily json -o - "$dd/Build/Products/Release-iphoneos/Game.app/Info.plist")" = "[1]" ] || { echo "FAIL $s: not iPhone only"; return 1; }
   rm -rf "$o/Payload"; mkdir "$o/Payload"; cp -R "$dd/Build/Products/Release-iphoneos/Game.app" "$o/Payload/"; (cd "$o" && zip -qry unsigned.ipa Payload && rm -r Payload); echo "ok   $s"; }
 for s in "$@"; do (one "$s") || { echo "FAIL $s"; bad=1; }; done; exit $bad

@@ -1,12 +1,12 @@
 name: Game
 options: { bundleIdPrefix: com.norynta, deploymentTarget: { iOS: "16.4" } }
-settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0.0", CURRENT_PROJECT_VERSION: "${BUILD}", CODE_SIGNING_ALLOWED: "NO", TARGETED_DEVICE_FAMILY: "1" } }
+settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0.0", CURRENT_PROJECT_VERSION: "${BUILD}", CODE_SIGNING_ALLOWED: "NO" } }
 targets:
   Game:
     type: application
     platform: iOS
     sources: [{ path: ../../App }, { path: Assets.xcassets }, { path: www, type: folder }]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.norynta.lampheron, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.norynta.lampheron, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon, TARGETED_DEVICE_FAMILY: "1" } }
     info:
       path: Info.plist
       properties: { CFBundleDisplayName: "Lampheron", GameSlug: lampheron, CFBundleShortVersionString: "$(MARKETING_VERSION)", CFBundleVersion: "$(CURRENT_PROJECT_VERSION)", ITSAppUsesNonExemptEncryption: false, UILaunchScreen: { UIColorName: Back }, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait], UIUserInterfaceStyle: Dark, LSApplicationCategoryType: public.app-category.puzzle-games }
