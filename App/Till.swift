@@ -46,7 +46,7 @@ import WebKit
     if item == nil { await price() }
     guard let item else { say(["busy": false, "note": away]); return }
     do {
-      switch try await item.purchase() {
+      switch try await pay(item) {
       case .success(.verified(let t)): await t.finish(); say(["busy": false, "owned": true, "note": ""])
       case .success(.unverified): say(["busy": false, "note": failed])
       case .pending: say(["busy": false, "note": pending])
@@ -54,6 +54,12 @@ import WebKit
       @unknown default: say(["busy": false, "note": failed])
       }
     } catch { say(["busy": false, "note": failed]) }
+  }
+
+  /// Names the window that the payment sheet belongs to. Without it iOS has to guess, and warns that the sheet may misbehave.
+  private func pay(_ p: Product) async throws -> Product.PurchaseResult {
+    if #available(iOS 17.0, *), let scene = web?.window?.windowScene { return try await p.purchase(confirmIn: scene) }
+    return try await p.purchase()
   }
 
   private func restore() async {
