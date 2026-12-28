@@ -1,12 +1,13 @@
 {
   "name": "clipwren",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "android": "node scripts/native.mjs android",
-    "ios": "node scripts/native.mjs ios"
+    "ios": "node scripts/native.mjs ios",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "9.2.1",
